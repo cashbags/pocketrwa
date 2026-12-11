@@ -6,93 +6,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFBEB;color:#0F172A;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}:root{--grad:linear-gradient(92deg,#8DC63F,#C6D92E 55%,#F5D90A)}button{-webkit-appearance:none;appearance:none;color:#16280a;font-family:inherit;text-align:center}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFBEB;color:#1A2410;-webkit-font-smoothing:antialiased}
 a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num{font-variant-numeric:tabular-nums}
-header{position:sticky;top:0;z-index:30;background:#FFFBEBee;backdrop-filter:blur(10px);border-bottom:1px solid #E2E8F0}
-.hwrap{max-width:1240px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#4C7216 0%,#0EA5E9 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
-.brand small{display:block;color:#64748B;font-size:10.5px}.brand small b{color:#5d8a1e;font-size:10.5px}
+header{position:sticky;top:0;z-index:30;background:#FFFBEBee;backdrop-filter:blur(10px);border-bottom:1px solid #E7E3C8}
+.hwrap{width:100%;max-width:1240px;margin-inline:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#4C7216 0%,#D9A406 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
+.brand small{display:block;color:#6B7256;font-size:10.5px}.brand small b{color:#5d8a1e;font-size:10.5px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2fce8;color:#4c7216;border:1px solid #d9f0b8}
 .dot{width:7px;height:7px;border-radius:50%;background:#8DC63F;box-shadow:0 0 0 3px #8DC63F33;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #8DC63F14}}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.seg{display:flex;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:3px}
-.seg button{border:0;background:transparent;padding:6px 12px;border-radius:9px;font:inherit;font-size:12px;font-weight:600;color:#64748B;cursor:pointer}
-.seg button.on{background:#fff;color:#0F172A;box-shadow:0 1px 3px #0f172a1a}
-.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #E2E8F0;background:#fff;padding:8px 13px;font-size:12.5px;font-weight:700}
-.btn:hover{border-color:#cbd5e1}.btn.dark{background:#4C7216;color:#fff;border-color:#4C7216}.btn.dark:hover{background:#558B10;border-color:#558B10}
-.btn.green{background:#8DC63F;color:#16280a;border-color:#8DC63F}.btn.green:hover{background:#9ed654}
-main{max-width:1240px;margin:auto;padding:22px 18px 8px;display:grid;gap:18px}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 1px 2px #0f172a08,0 6px 20px -8px #0f172a14;padding:20px}
-.hero{display:grid;grid-template-columns:7fr 5fr;gap:18px}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#64748B}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%}.controls .btn,.controls .seg{white-space:nowrap;flex:none}
+.seg{display:flex;background:#F5F3E2;border:1px solid #E7E3C8;border-radius:12px;padding:3px}
+.seg button{border:0;background:var(--grad);padding:6px 12px;border-radius:9px;font:inherit;font-size:12px;font-weight:700;color:#4C7216;cursor:pointer}
+.seg button.on{background:var(--grad);color:#16280a;box-shadow:0 0 0 2px #558B10 inset}
+.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;padding:8px 13px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:hover{filter:brightness(1.05)}.btn.dark{background:var(--grad);color:#16280a;border-color:#B7DE8A}.btn.dark:hover{filter:brightness(1.05)}
+.btn.green{background:var(--grad);color:#16280a;border-color:#B7DE8A}
+main{width:100%;max-width:1240px;margin-inline:auto;padding:22px 18px 8px;display:grid;gap:18px}
+.card{min-width:0;max-width:100%;background:#fff;border:1px solid #E7E3C8;border-radius:18px;box-shadow:0 1px 2px #1a241008,0 6px 20px -8px #1a241014;padding:20px}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:18px;width:100%;margin-inline:auto;justify-items:center}.hero>*{width:100%;min-width:0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B7256}
 .livebadge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FEF9C3;color:#854D0E;border:1px solid #FDE68A;padding:2px 8px;border-radius:999px}
 .big{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
-.sub{color:#64748B;font-size:13px;line-height:1.55}
-.alloc{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#64748B}
+.sub{color:#6B7256;font-size:13px;line-height:1.55}
+.alloc{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6B7256}
 .alloc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
-.alloc b{color:#0F172A}
-.spark{margin-top:14px;border-top:1px solid #F1F5F9;padding-top:10px}
+.alloc b{color:#1A2410}
+.spark{margin-top:14px;border-top:1px solid #F5F3E2;padding-top:10px}
 .sweep{position:relative;overflow:hidden}.sweep::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#558B10,#8DC63F,#F5D90A)}
 .dust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.dust>div{background:#FFFDF5;border:1px solid #E2E8F0;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#94A3B8}
-.dust img{width:34px;height:34px;border-radius:50%;flex:none}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#475569}
-.work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start}
+.dust>div{background:#FFFDF5;border:1px solid #E7E3C8;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#9AA184}
+.dust img{width:34px;height:34px;border-radius:50%;flex:none}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#4B5540}
+.work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start;width:100%;margin-inline:auto;justify-items:center}.work>*{width:100%;min-width:0}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.filters button{font:inherit;font-size:12px;font-weight:600;padding:7px 13px;border-radius:11px;border:1px solid #E2E8F0;background:#fff;color:#475569;cursor:pointer}
-.filters button.on{background:#558B10;color:#fff;border-color:#558B10}
+.filters button{font:inherit;font-size:12px;font-weight:700;padding:7px 13px;border-radius:11px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer}
+.filters button.on{background:var(--grad);color:#16280a;border-color:#558B10;box-shadow:0 0 0 2px #558B10 inset}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.asset{text-align:left;font:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 1px 2px #0f172a08}
+.asset{text-align:left;font:inherit;background:#fff;border:1px solid #E7E3C8;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 1px 2px #1a241008}
 .asset:hover{border-color:#B7DE8A}.asset.sel{border-color:#558B10;box-shadow:0 0 0 1px #558B10}
 .asset .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.asset .id{display:flex;gap:10px;align-items:center}.asset img{width:38px;height:38px;border-radius:50%;background:#F1F5F9}
-.asset h3{margin:0;font-size:14.5px}.asset .sym{color:#94A3B8;font-size:11px;font-weight:700}
+.asset .id{display:flex;gap:10px;align-items:center}.asset img{width:38px;height:38px;border-radius:50%;background:#F5F3E2}
+.asset h3{margin:0;font-size:14.5px}.asset .sym{color:#9AA184;font-size:11px;font-weight:700}
 .badge{display:inline-block;margin-top:3px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:7px;background:#f2fce8;color:#4c7216;border:1px solid #d9f0b8}
 .price{text-align:right}.price b{font-size:15px}.up{color:#558b10}.down{color:#E11D48}
-.asset p{color:#64748B;font-size:12.5px;line-height:1.55;margin:11px 0}
-.asset .foot{display:flex;justify-content:space-between;border-top:1px solid #F1F5F9;padding-top:10px;font-size:11px;color:#64748B}
+.asset p{color:#6B7256;font-size:12.5px;line-height:1.55;margin:11px 0}
+.asset .foot{display:flex;justify-content:space-between;border-top:1px solid #F5F3E2;padding-top:10px;font-size:11px;color:#6B7256}
 .asset .foot b{color:#4c7216}
-.ticket{position:sticky;top:76px;padding:0;overflow:hidden}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:7px}
-.tabs button{font:inherit;font-size:12.5px;font-weight:700;padding:9px;border-radius:11px;border:1px solid transparent;background:transparent;color:#64748B;cursor:pointer}
-.tabs button.on{background:#fff;color:#0F172A;border-color:#E2E8F0;box-shadow:0 1px 3px #0f172a14}
+.ticket{position:sticky;top:76px;padding:0;overflow:hidden;width:100%;margin-inline:auto;justify-self:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#FFFEF5;border-bottom:1px solid #E7E3C8;padding:7px}
+.tabs button{font:inherit;font-size:12.5px;font-weight:800;padding:9px;border-radius:11px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.tabs button.on{background:var(--grad);color:#16280a;border-color:#558B10;box-shadow:0 0 0 2px #558B10 inset}
 .tbody{padding:18px;display:grid;gap:14px}
-.selasset{display:flex;justify-content:space-between;align-items:center;background:#FFFDF5;border:1px solid #E2E8F0;border-radius:14px;padding:12px}
+.selasset{display:flex;justify-content:space-between;align-items:center;background:#FFFDF5;border:1px solid #E7E3C8;border-radius:14px;padding:12px}
 .selasset .id{display:flex;gap:10px;align-items:center}.selasset img{width:38px;height:38px;border-radius:50%}
-label{font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:6px}
-select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600;padding:11px 12px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0F172A}
-.presets{display:flex;gap:5px}.presets button{font:inherit;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;border:0;background:#F1F5F9;cursor:pointer}
-.rowb{display:flex;justify-content:space-between;align-items:center}
-.amount{display:flex;align-items:center;gap:6px;border:1px solid #E2E8F0;border-radius:12px;padding:4px 12px}
+label{font-size:12px;font-weight:700;color:#333D2A;display:block;margin-bottom:6px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600;padding:11px 12px;border:1px solid #E7E3C8;border-radius:12px;background:#fff;color:#1A2410}
+.presets{display:flex;gap:5px}.presets button{font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer}
+.rowb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
+.amount{display:flex;align-items:center;gap:6px;border:1px solid #E7E3C8;border-radius:12px;padding:4px 12px}
 .amount input{border:0;padding:8px 0;font-size:20px;font-weight:800}
-.amount input:focus{outline:none}.amount span{color:#94A3B8;font-weight:800}
-.break{background:#FFFDF5;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:12.5px}
-.break>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;min-height:20px}.break span{color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.break b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;flex:none}
-.cta{width:100%;padding:14px;border-radius:13px;border:0;background:linear-gradient(92deg,#8DC63F,#C6D92E 55%,#F5D90A);color:#16280a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.cta:hover{filter:brightness(1.05)}.fine{font-size:11px;color:#94A3B8;text-align:center;margin:0}
-.rule{border:1px solid #E2E8F0;background:#F8FAFC;border-radius:14px;padding:14px}
-.rule .rowb{align-items:flex-start}.rule p{margin:4px 0 0;color:#64748B;font-size:12px;line-height:1.5}
+.amount input:focus{outline:none}.amount span{color:#9AA184;font-weight:800}
+.break{background:#FFFDF5;border:1px solid #E7E3C8;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:12.5px}
+.break>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;min-height:20px}.break span{color:#6B7256;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.break b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.cta{width:100%;padding:14px;border-radius:13px;border:0;background:var(--grad);color:#16280a;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;cursor:pointer}
+.cta:hover{filter:brightness(1.05)}.fine{font-size:11px;color:#9AA184;text-align:center;margin:0}
+.rule{border:1px solid #E7E3C8;background:#FFFEF5;border-radius:14px;padding:14px}
+.rule .rowb{align-items:flex-start}.rule p{margin:4px 0 0;color:#6B7256;font-size:12px;line-height:1.5}
 .switch{position:relative;width:38px;height:22px;flex:none}.switch input{opacity:0;width:0;height:0}
-.switch i{position:absolute;inset:0;background:#CBD5E1;border-radius:999px;transition:.2s;cursor:pointer}
+.switch i{position:absolute;inset:0;background:#D8D5B8;border-radius:999px;transition:.2s;cursor:pointer}
 .switch i::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
 .switch input:checked+i{background:#8DC63F}.switch input:checked+i::after{transform:translateX(16px)}
 input[type=range]{width:100%;accent-color:#8DC63F}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#64748B;background:#F8FAFC;padding:11px 14px;border-bottom:1px solid #E2E8F0}
-td{padding:12px 14px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7256;background:#FFFEF5;padding:11px 14px;border-bottom:1px solid #E7E3C8}
+td{padding:12px 14px;border-bottom:1px solid #F5F3E2;vertical-align:middle}
 td.r,th.r{text-align:right}.hold{display:flex;gap:10px;align-items:center}.hold img{width:32px;height:32px;border-radius:50%}
-footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#64748B;font-size:12px}
+footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6B7256;font-size:12px}
 .cg{display:inline-flex;gap:7px;align-items:center;background:#f2fce8;border:1px solid #d9f0b8;color:#3f610f;font-weight:700;padding:8px 13px;border-radius:12px;text-decoration:none}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;border-left:1px solid #E2E8F0;box-shadow:-20px 0 50px #0f172a22;z-index:50;transform:translateX(105%);transition:.28s;overflow:auto;padding:20px}
-.drawer.open{transform:none}.backdrop{position:fixed;inset:0;background:#0f172a4d;z-index:40;display:none}.backdrop.open{display:block}
-.ep{border:1px solid #E2E8F0;background:#F8FAFC;border-radius:14px;padding:13px;margin-top:12px;font-size:12px}
-.ep code{color:#558B10;font-weight:700;word-break:break-all}.ep p{color:#64748B;line-height:1.55}
-.modal{position:fixed;inset:0;z-index:60;background:#0f172a59;display:none;align-items:center;justify-content:center;padding:16px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;border-left:1px solid #E7E3C8;box-shadow:-20px 0 50px #1a241022;z-index:50;transform:translateX(105%);transition:.28s;overflow:auto;padding:20px}
+.drawer.open{transform:none}.backdrop{position:fixed;inset:0;background:#1a24104d;z-index:40;display:none}.backdrop.open{display:block}
+.ep{border:1px solid #E7E3C8;background:#FFFEF5;border-radius:14px;padding:13px;margin-top:12px;font-size:12px}
+.ep code{color:#558B10;font-weight:700;word-break:break-all}.ep p{color:#6B7256;line-height:1.55}
+.modal{position:fixed;inset:0;z-index:60;background:#1a241059;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}.mbox{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px;box-shadow:0 30px 80px #0003}
-.toast{position:fixed;bottom:20px;right:20px;z-index:70;background:#0F172A;color:#fff;font-size:12.5px;font-weight:600;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
+.toast{position:fixed;bottom:20px;right:20px;z-index:70;background:var(--grad);color:#16280a;font-size:12.5px;font-weight:600;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.hero,.work{grid-template-columns:1fr}.ticket{position:static}}
-@media(max-width:640px){.hwrap{position:relative}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
+@media(max-width:640px){.hwrap{position:relative;justify-content:center}.controls{justify-content:center;width:100%;gap:6px}.controls .btn{padding:7px 9px;font-size:11px}.seg button{padding:5px 8px;font-size:11px}.brand{justify-content:center;margin-inline:auto}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
+@media(max-width:560px){.break span{white-space:normal}.break>div{gap:8px}.livebadge{white-space:nowrap}.eyebrow{font-size:10px}.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
 <header><div class="hwrap">
 <div class="brand">
@@ -103,7 +103,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <div class="seg"><button id="curUSD" class="on" onclick="setCurrency('USD')">USD ($)</button><button id="curIDR" onclick="setCurrency('IDR')">IDR (Rp)</button></div>
 <button class="btn" onclick="loadLive(true)" title="Refresh CoinGecko prices">↻ Refresh</button>
 <button class="btn" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
-<button class="btn dark" onclick="toggleXray()">API X-Ray · Judge Mode</button>
+<a class="btn" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:none">Powered by CoinGecko API</a>
 </div></div></header>
 
 <main>
@@ -113,7 +113,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <div class="big num" id="vaultTotal">—</div>
 <div class="sub" id="vaultSub">Connect Phantom to load your real RWA holdings from Solana RPC, valued at live CoinGecko prices.</div>
 <div class="alloc" id="alloc"></div>
-<div class="spark"><div id="allocBar" style="height:14px;border-radius:8px;background:#F1F5F9;overflow:hidden;display:flex"></div>
+<div class="spark"><div id="allocBar" style="height:14px;border-radius:8px;background:#F5F3E2;overflow:hidden;display:flex"></div>
 <div class="rowb sub" style="font-size:11px;margin-top:8px"><span id="vaultNote">Allocation from your onchain balances</span><span id="liveStamp">Loading live prices…</span></div></div>
 </div>
 <div class="card sweep">
@@ -122,7 +122,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <p class="sub">Your real BONK, POPCAT and WIF balances from Solana RPC, priced live by CoinGecko. Sweep swaps each into PAXG via Jupiter; you sign every transaction in Phantom.</p>
 <div class="dust" id="dustList"></div>
 <div class="rowb" style="font-size:12.5px"><span class="sub">Estimated gold received (CoinGecko)</span><b class="mono num" id="dustQuote">—</b></div>
-<button class="cta" style="margin-top:12px;background:#558B10;color:#fff" onclick="reviewSweep()">Sweep Dust into PAXG</button>
+<button class="cta" style="margin-top:12px" onclick="reviewSweep()">Sweep Dust into PAXG</button>
 </div>
 </section>
 
@@ -157,6 +157,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <div><span>CoinGecko price</span><b class="mono num" id="refPrice">—</b></div>
 <div><span>Pool liquidity</span><b class="mono num" id="poolLiq">—</b></div>
 </div>
+<div id="quoteWarn" role="alert" hidden style="background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;line-height:1.5;text-align:center"></div>
 <button class="cta" id="cta" onclick="reviewBuy()">Connect Phantom to Swap</button>
 <p class="fine">Real swap via Jupiter aggregator. PocketRwa never holds keys; you review and sign in Phantom.</p>
 </div>
@@ -169,7 +170,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <label class="switch"><input type="checkbox" checked onchange="saveAlert(this)"><i></i></label></div></div>
 <div><div class="rowb"><label for="weekly">Weekly save amount</label><b class="mono num" id="weeklyLbl">$10 / week</b></div>
 <input type="range" id="weekly" min="5" max="100" step="5" value="10" oninput="weeklyChange(this.value)"></div>
-<button class="cta" style="background:#0F172A;color:#fff" onclick="saveAlerts()">Save Alerts</button>
+<button class="cta" onclick="saveAlerts()">Save Alerts</button>
 </div>
 </aside>
 </section>
@@ -184,22 +185,12 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <footer><span><b class="wordmark" style="font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(92deg,#4C7216 0%,#8DC63F 52%,#D9A406 100%);-webkit-background-clip:text;background-clip:text;color:transparent">PocketRwa</b> · Built on Solana for Superteam Earn Long Tail</span>
 <a class="cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Market and Onchain Data powered by CoinGecko API</a></footer>
 
-<div class="backdrop" id="backdrop" onclick="toggleXray()"></div>
-<aside class="drawer" id="drawer"><div class="rowb"><h3 style="margin:0">CoinGecko API X-Ray</h3><button class="btn" onclick="toggleXray()">Close</button></div>
-<p class="sub">Live endpoints this page actually calls. No API key in the frontend or repo; public CoinGecko, GeckoTerminal, Jupiter and Solana RPC endpoints only.</p>
-<div class="ep"><code>GET api.coingecko.com/api/v3/simple/price</code><p>USD and IDR reference prices plus 24h change for PAXG, USDY, SOL, USDC and the dust basket.</p><p class="mono" id="xray1">—</p></div>
-<div class="ep"><code>GET api.geckoterminal.com/api/v2/networks/solana/tokens/multi/{mints}</code><p>Verified Solana mint prices, official logos, reserve liquidity and top pools for every RWA asset card.</p><p class="mono" id="xray2">—</p></div>
-<div class="ep"><code>GET api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day</code><p>Daily candles behind the asset chart modal, from the deepest Solana pool.</p><p class="mono" id="xray3">On chart open</p></div>
-<div class="ep"><code>POST api.mainnet-beta.solana.com</code><p>getBalance and getTokenAccountsByOwner (SPL + Token-2022) load your real SOL, RWA and dust balances after Phantom connect.</p><p class="mono" id="xray4">Connect wallet to run</p></div>
-<div class="ep"><code>GET lite-api.jup.ag/swap/v1/quote · POST /swap</code><p>Real Jupiter aggregator quote and swap transaction. You sign and send it yourself in Phantom; PocketRwa never holds keys or auto-signs.</p><p class="mono" id="xray5">Quote loads in the ticket</p></div>
-<div class="ep"><b>Honesty note</b><p>Balances come from your wallet onchain, prices and liquidity are fetched live, and swaps execute only when you sign in Phantom. If a source fails, the card says so instead of inventing a number.</p></div>
-</aside>
 
 <div class="modal" id="modal"><div class="mbox">
 <div class="rowb"><div class="hold"><img id="mImg" alt=""><div><b id="mName">—</b><div class="sub" id="mSub" style="font-size:11px"></div></div></div>
 <button class="btn" onclick="closeModal()">Close</button></div>
 <div class="rowb" style="margin:14px 0"><span class="big num" style="font-size:28px;margin:0" id="mPrice">—</span><span class="sub mono" id="mMint" style="font-size:10.5px;word-break:break-all;text-align:right"></span></div>
-<svg viewBox="0 0 400 120" preserveAspectRatio="none" style="width:100%;height:150px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px"><path id="mArea" fill="#8DC63F26"></path><path id="mLine" fill="none" stroke="#72b01d" stroke-width="2.5" stroke-linecap="round"></path></svg>
+<svg viewBox="0 0 400 120" preserveAspectRatio="none" style="width:100%;height:150px;background:#FFFEF5;border:1px solid #E7E3C8;border-radius:14px"><path id="mArea" fill="#8DC63F26"></path><path id="mLine" fill="none" stroke="#72b01d" stroke-width="2.5" stroke-linecap="round"></path></svg>
 <p class="sub" id="mNote">Daily candles from GeckoTerminal deepest Solana pool.</p>
 </div></div>
 
@@ -211,7 +202,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <div><span>Minimum / impact</span><b class="mono num" id="rPrice">—</b></div></div>
 <p class="fine" id="rNote">Nothing is sent until you sign in Phantom. Check the mint and amount there before approving.</p>
 <button class="cta" style="margin-top:12px" id="signBtn" onclick="confirmSign()">Sign &amp; Send in Phantom</button>
-<button class="btn" style="margin-top:8px;width:100%" onclick="document.getElementById('review').classList.remove('open')">Cancel</button>
+<button class="btn" style="margin-top:8px;width:100%;padding:12px" onclick="document.getElementById('review').classList.remove('open')">Cancel</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -233,7 +224,7 @@ const SOL_MINT='So11111111111111111111111111111111111111112';
 const RPCS=['https://api.mainnet-beta.solana.com','https://solana-rpc.publicnode.com','https://solana.drpc.org'];
 const JUP='https://lite-api.jup.ag/swap/v1';
 let cur='USD',cat='all',sel='paxg',live={},cg={},idrRate=16000;
-let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false;
+let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false,quoteBlock='';
 const $=id=>document.getElementById(id);
 const money=(usd,d=2)=>cur==='IDR'?'Rp '+Math.round(usd*idrRate).toLocaleString('id-ID'):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const compact=usd=>usd>=1e6?'$'+(usd/1e6).toFixed(2)+'M':usd>=1e3?'$'+(usd/1e3).toFixed(1)+'k':money(usd);
@@ -268,26 +259,23 @@ async function loadBalances(){
    const raw=(BigInt(prev?.raw||'0')+BigInt(ta.amount||'0')).toString();
    balances[info.mint]={ui,raw,dec:ta.decimals};
   }
-  $('xray4').textContent='200 OK · '+Math.round(performance.now()-t0)+'ms · '+Object.keys(balances).length+' token accounts · '+solUi.toFixed(4)+' SOL';
+  
   $('holdSub').textContent='Real balances for '+wallet.slice(0,4)+'…'+wallet.slice(-4)+' from Solana RPC · live CoinGecko valuation.';
   $('vaultSub').textContent='Your real RWA holdings on Solana mainnet, valued at live CoinGecko prices.';
- }catch(e){toast('RPC balance load failed: '+e.message);$('xray4').textContent='RPC failed: '+e.message}
+ }catch(e){toast('RPC balance load failed: '+e.message)}
  renderAll();
 }
 async function loadLive(manual){
- const t0=performance.now();
  try{
   const ids='pax-gold,ondo-us-dollar-yield,solana,usd-coin,bonk,popcat,dogwifcoin';
   cg=await jget('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd,idr&include_24hr_change=true');
   if(cg['usd-coin']?.idr)idrRate=cg['usd-coin'].idr;
-  $('xray1').textContent='200 OK · '+Math.round(performance.now()-t0)+'ms · SOL '+money(cg.solana.usd);
- }catch(e){$('xray1').textContent='CoinGecko simple/price failed: '+e.message}
+ }catch(e){console.warn('CoinGecko simple/price failed',e.message)}
  try{
   const mints=ASSETS.map(a=>a.mint).join(',');
   const d=await jget('https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/'+mints);
   for(const row of d.data||[]){const a=row.attributes;live[a.address]={price:parseFloat(a.price_usd),img:a.image_url,reserve:parseFloat(a.total_reserve_in_usd||0),vol:parseFloat(a.volume_usd?.h24||0),pool:row.relationships?.top_pools?.data?.[0]?.id?.replace('solana_','')}}
-  $('xray2').textContent='200 OK · '+(d.data||[]).length+'/6 verified mints';
- }catch(e){$('xray2').textContent='GeckoTerminal multi failed: '+e.message}
+ }catch(e){console.warn('GeckoTerminal multi failed',e.message)}
  for(const a of ASSETS){const L=live[a.mint]||{};a.img=L.img;a.reserve=L.reserve;a.pool=L.pool;
   if(a.cg&&cg[a.cg]){a.price=cg[a.cg].usd;a.change=cg[a.cg].usd_24h_change;a.src='CoinGecko reference'}
   else{a.price=L.price;a.change=null;a.src='GeckoTerminal pool'}}
@@ -317,7 +305,7 @@ function renderAssets(){
  '<div class="top"><div class="id">'+(a.img?'<img src="'+esc(a.img)+'" alt="'+a.sym+' logo">':'')+
  '<div><h3>'+esc(a.name)+' <span class="sym mono">'+a.sym+'</span></h3><span class="badge">'+a.badge+'</span></div></div>'+
  '<div class="price"><b class="num">'+(a.price?money(a.price,a.price<10?4:2):'Unavailable')+'</b>'+
- (a.change!=null?'<div class="num '+(a.change>=0?'up':'down')+'" style="font-size:11px;font-weight:700">'+(a.change>=0?'+':'')+a.change.toFixed(2)+'% 24h</div>':'<div style="font-size:11px;color:#94A3B8">pool price</div>')+'</div></div>'+
+ (a.change!=null?'<div class="num '+(a.change>=0?'up':'down')+'" style="font-size:11px;font-weight:700">'+(a.change>=0?'+':'')+a.change.toFixed(2)+'% 24h</div>':'<div style="font-size:11px;color:#9AA184">pool price</div>')+'</div></div>'+
  '<p>'+esc(a.desc)+'</p><div class="foot"><span>Pool liquidity <b class="num">'+(a.reserve?compact(a.reserve):'—')+'</b></span><span class="mono">'+a.mint.slice(0,4)+'…'+a.mint.slice(-4)+'</span></div></button>').join('');
 }
 function renderHoldings(){
@@ -339,6 +327,14 @@ function inputSpec(){
  if(fund==='USDC')return{mint:USDC_MINT,sym:'USDC',raw:Math.round(usd*1e6),ui:usd,balUi:bal(USDC_MINT).ui};
  return{mint:SOL_MINT,sym:'SOL',raw:solPrice?Math.round(usd/solPrice*1e9):0,ui:solPrice?usd/solPrice:0,balUi:solUi};
 }
+function guardQuote(q,a,usdIn){
+ const impact=Number(q.priceImpactPct||0)*100;
+ const outUi=Number(q.outAmount)/10**a.dec;
+ const valueOut=a.price?outUi*a.price:null;
+ const loss=(usdIn>0&&valueOut!=null)?(1-valueOut/usdIn)*100:null;
+ const worst=Math.max(impact,loss??0);
+ return{impact,loss,valueOut,blocked:worst>=5,warn:worst>=2};
+}
 function recalc(){const a=asset(sel),usd=amountUsd(),spec=inputSpec();
  $('altFiat').textContent=cur==='USD'?'≈ Rp '+Math.round(usd*idrRate).toLocaleString('id-ID'):'≈ $'+usd.toFixed(2);
  $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.balUi)+' '+spec.sym:'Connect Phantom for balance';
@@ -353,7 +349,9 @@ function updateCta(){
  if(!wallet){cta.textContent='Connect Phantom to Swap';return}
  if(spec.raw<=0){cta.textContent='Enter an amount';return}
  if(spec.ui>spec.balUi){cta.textContent='Insufficient '+spec.sym+' balance';return}
- if(!lastQuote){cta.textContent='Getting Jupiter quote…';return}
+ if(!lastQuote){cta.textContent='Getting Jupiter quote…';cta.disabled=false;return}
+ if(quoteBlock){cta.textContent='Swap Blocked · Price Impact Too High';cta.disabled=true;cta.style.opacity='.55';cta.style.cursor='not-allowed';return}
+ cta.disabled=false;cta.style.opacity='';cta.style.cursor='pointer';
  cta.textContent='Swap '+money(amountUsd())+' into '+asset(sel).sym+' · Sign in Phantom';
 }
 async function fetchQuote(){
@@ -367,12 +365,17 @@ async function fetchQuote(){
   lastQuote=q;quoteCtx=ctx;
   $('sharesOut').textContent=fmtQty(Number(q.outAmount)/10**a.dec)+' '+a.sym;
   $('minOut').textContent=fmtQty(Number(q.otherAmountThreshold)/10**a.dec)+' '+a.sym;
-  $('impact').textContent=(Number(q.priceImpactPct)*100).toFixed(3)+'%';
+  const g=guardQuote(q,a,amountUsd());
+  $('impact').textContent=g.impact.toFixed(3)+'%'+(g.loss!=null?' · value loss '+g.loss.toFixed(1)+'%':'');
+  $('impact').style.color=g.blocked?'#DC2626':g.warn?'#B45309':'';
+  quoteBlock=g.blocked?'Swap blocked: price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?' and you would receive only '+money(g.valueOut)+' of value for '+money(amountUsd()):'')+'. This pool is too thin ('+(a.reserve?compact(a.reserve):'low')+' liquidity). Try a much smaller amount or another asset.':'';
+  const qw=$('quoteWarn');qw.hidden=!(g.blocked||g.warn);
+  qw.textContent=g.blocked?quoteBlock:(g.warn?'Warning: high price impact ('+g.impact.toFixed(2)+'%). Check the received amount carefully before signing.':'');
   $('route').textContent=(q.routePlan||[]).map(r=>r.swapInfo?.label).filter(Boolean).join(' → ')||'Jupiter';
-  $('xray5').textContent='Quote 200 OK · out '+q.outAmount+' · impact '+(Number(q.priceImpactPct)*100).toFixed(3)+'%';
- }catch(e){lastQuote=null;quoteCtx='';
+  
+ }catch(e){lastQuote=null;quoteCtx='';quoteBlock='';$('quoteWarn').hidden=true;
   $('sharesOut').textContent='No route';$('minOut').textContent='—';$('impact').textContent='—';$('route').textContent='Jupiter: '+e.message;
-  $('xray5').textContent='Quote failed: '+e.message}
+ }
  updateCta();
 }
 function switchTab(t){$('tabBuy').classList.toggle('on',t==='buy');$('tabAuto').classList.toggle('on',t==='auto');$('bodyBuy').hidden=t!=='buy';$('bodyAuto').hidden=t!=='auto'}
@@ -397,6 +400,7 @@ async function reviewBuy(){
  if(spec.ui>spec.balUi){toast('Insufficient '+spec.sym+': balance '+fmtQty(spec.balUi));return}
  await fetchQuote();
  if(!lastQuote){toast('No Jupiter route for this swap right now');return}
+ if(quoteBlock){toast(quoteBlock);return}
  const q=lastQuote;
  openReview('Confirm Fractional Buy',a.name+' ('+a.mint.slice(0,6)+'…'+a.mint.slice(-4)+') on Solana mainnet',
   fmtQty(spec.ui)+' '+spec.sym+' ('+money(amountUsd())+')',
@@ -414,10 +418,16 @@ async function reviewSweep(){
   paxg.price?'≈ '+(t/paxg.price).toFixed(6)+' PAXG (CoinGecko estimate)':'—',
   '1% slippage per swap',
   async()=>{
-   let lastSig='';
+   const quotes=[];
    for(const d of items){
     $('rNote').textContent='Quoting '+d.sym+' → PAXG via Jupiter…';
     const q=await jget(JUP+'/quote?inputMint='+d.mint+'&outputMint='+paxg.mint+'&amount='+bal(d.mint).raw+'&slippageBps=100');
+    const g=guardQuote(q,paxg,dustValue(d));
+    if(g.blocked)throw new Error('Sweep blocked: '+d.sym+' → PAXG price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?', value loss '+g.loss.toFixed(1)+'%':'')+'. PAXG pool too thin; nothing was signed.');
+    quotes.push({d,q});
+   }
+   let lastSig='';
+   for(const {d,q} of quotes){
     $('rNote').textContent='Sign the '+d.sym+' → PAXG swap in Phantom ('+fmtQty(Number(q.outAmount)/1e6)+' PAXG quoted)…';
     lastSig=await executeSwap(q);
    }
@@ -473,10 +483,9 @@ async function openChart(){const a=asset(sel);
   const path=coords.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
   $('mLine').setAttribute('d',path);$('mArea').setAttribute('d',path+' L400 120 L0 120 Z');
   $('mNote').textContent=vals.length+' daily candles · deepest Solana pool · GeckoTerminal (CoinGecko)';
-  $('xray3').textContent='200 OK · '+vals.length+' candles';
- }catch(e){$('mNote').textContent='Chart unavailable right now ('+e.message+'). Live price above still applies.';$('xray3').textContent='Failed: '+e.message}}
+  
+ }catch(e){$('mNote').textContent='Chart unavailable right now ('+e.message+'). Live price above still applies.'}}
 function closeModal(){$('modal').classList.remove('open')}
-function toggleXray(){$('drawer').classList.toggle('open');$('backdrop').classList.toggle('open')}
 function getProvider(){
  if(window.phantom?.solana?.isPhantom)return window.phantom.solana;
  if(window.solana?.isPhantom)return window.solana;
