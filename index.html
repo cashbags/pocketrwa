@@ -90,6 +90,14 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 .ep code{color:#558B10;font-weight:700;word-break:break-all}.ep p{color:#6B7256;line-height:1.55}
 .modal{position:fixed;inset:0;z-index:60;background:#1a241059;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}.mbox{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px;box-shadow:0 30px 80px #0003}
+.wlist{display:grid;gap:8px;margin-top:14px;text-align:left}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #E7E3C8;border-radius:14px;background:#fff;cursor:pointer;font:inherit;text-align:left}
+.wopt:hover{border-color:#8DC63F;background:#FFFEF5}
+.wopt img,.wava{width:34px;height:34px;border-radius:10px;flex:none;object-fit:cover}
+.wava{display:flex;align-items:center;justify-content:center;background:var(--grad);color:#16280a;font-weight:800;font-size:15px}
+.wopt b{font-size:14px}.wopt small{display:block;color:#6B7256;font-size:11px;margin-top:1px}
+.wopt .wtag{margin-left:auto;font-size:10px;font-weight:700;color:#558B10;background:#f2fce8;border:1px solid #d9f0b8;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.wopt .wtag.off{color:#8a8f7a;background:#f7f5e8;border-color:#E7E3C8}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(92vw,420px);box-sizing:border-box;text-align:center;z-index:70;background:var(--grad);color:#16280a;font-size:12.5px;font-weight:600;line-height:1.45;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.hero,.work{grid-template-columns:1fr}.ticket{position:static}}
 @media(max-width:640px){.filters{grid-template-columns:1fr 1fr}.hwrap{position:relative;justify-content:flex-start;padding-inline:14px}.controls{justify-content:flex-start;width:100%;gap:6px}.controls .btn{padding:7px 9px;font-size:11px}.seg button{padding:0 8px;font-size:11px}.brand{justify-content:flex-start;margin-inline:0}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
@@ -111,7 +119,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div class="card">
 <div class="rowb"><span class="eyebrow">Your RWA Vault Balance</span><span class="livebadge">Onchain · Live prices</span></div>
 <div class="big num" id="vaultTotal">—</div>
-<div class="sub" id="vaultSub">Connect Phantom to load your real RWA holdings from Solana RPC, valued at live CoinGecko prices.</div>
+<div class="sub" id="vaultSub">Connect your Solana wallet to load your real RWA holdings from Solana RPC, valued at live CoinGecko prices.</div>
 <div class="alloc" id="alloc"></div>
 <div class="spark"><div id="allocBar" style="height:14px;border-radius:8px;background:#F5F3E2;overflow:hidden;display:flex"></div>
 <div class="rowb sub" style="font-size:11px;margin-top:8px"><span id="vaultNote">Allocation from your onchain balances</span><span id="liveStamp">Loading live prices…</span></div></div>
@@ -119,7 +127,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div class="card sweep">
 <div class="rowb"><span class="pill">Smart Dust-to-Gold Sweeper</span><span class="livebadge">Wallet dust</span></div>
 <h2 style="margin:12px 0 4px;font-size:19px;white-space:nowrap">Sweep <span class="num" id="dustTotal">—</span> meme dust into $GLDx</h2>
-<p class="sub">Every token in your wallet is detected from Solana RPC and priced live by CoinGecko. Only tokens you hold are listed. Sweep swaps each eligible token into GLDx via Jupiter; you sign every transaction in Phantom.</p>
+<p class="sub">Every token in your wallet is detected from Solana RPC and priced live by CoinGecko. Only tokens you hold are listed. Sweep swaps each eligible token into GLDx via Jupiter; you sign every transaction in your wallet.</p>
 <div class="dust" id="dustList"></div>
 <div class="rowb" style="font-size:12.5px"><span class="sub">Estimated gold received (CoinGecko)</span><b class="mono num" id="dustQuote">—</b></div>
 <button class="cta" style="margin-top:12px" onclick="reviewSweep()">Sweep Dust into GLDx</button>
@@ -161,8 +169,8 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div><span>Pool vs CoinGecko</span><b class="mono num" id="premium">—</b></div>
 </div>
 <div id="quoteWarn" role="alert" hidden style="background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;line-height:1.5;text-align:center"></div>
-<button class="cta" id="cta" onclick="reviewBuy()">Connect Phantom to Swap</button>
-<p class="fine">Real swap via Jupiter aggregator. PocketRwa never holds keys; you review and sign in Phantom.</p>
+<button class="cta" id="cta" onclick="reviewBuy()">Connect Wallet to Swap</button>
+<p class="fine">Real swap via Jupiter aggregator. PocketRwa never holds keys; you review and sign in your wallet.</p>
 </div>
 <div class="tbody" id="bodyAuto" hidden>
 <div><h3 style="margin:0">Price Alerts</h3><p class="sub">Local alerts checked against the live CoinGecko feed while this page is open. Saved in your browser; no transaction is sent automatically.</p></div>
@@ -179,7 +187,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 </section>
 
 <section class="card" style="padding:0;overflow:hidden">
-<div class="rowb holdhead"><div><h2 style="margin:0;font-size:17px">Your RWA Vault Holdings</h2><p class="sub" style="margin:3px 0 0" id="holdSub">Connect Phantom to load real balances from Solana RPC.</p></div><span class="livebadge">Onchain</span></div>
+<div class="rowb holdhead"><div><h2 style="margin:0;font-size:17px">Your RWA Vault Holdings</h2><p class="sub" style="margin:3px 0 0" id="holdSub">Connect your Solana wallet to load real balances from Solana RPC.</p></div><span class="livebadge">Onchain</span></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Tokenized Asset</th><th class="r">Balance</th><th class="r">Live Price</th><th class="r">Value</th><th class="r">24h</th></tr></thead>
 <tbody id="holdBody"></tbody></table></div>
 </section>
@@ -203,9 +211,15 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div class="break" style="text-align:left;margin:14px 0"><div><span>You pay</span><b class="mono num" id="rPay">—</b></div>
 <div><span>You receive (Jupiter quote)</span><b class="mono num" id="rGet">—</b></div>
 <div><span>Minimum / impact</span><b class="mono num" id="rPrice">—</b></div></div>
-<p class="fine" id="rNote">Nothing is sent until you sign in Phantom. Check the mint and amount there before approving.</p>
-<button class="cta" style="margin-top:12px" id="signBtn" onclick="confirmSign()">Sign &amp; Send in Phantom</button>
+<p class="fine" id="rNote">Nothing is sent until you sign in your wallet. Check the mint and amount there before approving.</p>
+<button class="cta" style="margin-top:12px" id="signBtn" onclick="confirmSign()">Sign &amp; Send in Wallet</button>
 <button class="btn whitebtn" style="margin-top:8px;width:100%;padding:12px" onclick="document.getElementById('review').classList.remove('open')">Cancel</button>
+</div></div>
+<div class="modal" id="walletModal"><div class="mbox" style="max-width:420px">
+<div class="rowb"><div><h3 style="margin:0">Connect a Solana Wallet</h3><p class="sub" style="margin:3px 0 0">Phantom, Solflare, OKX, Backpack and any Wallet Standard Solana wallet. You sign every swap in your own wallet.</p></div>
+<button class="btn whitebtn" onclick="document.getElementById('walletModal').classList.remove('open')">Close</button></div>
+<div class="wlist" id="walletList"></div>
+<button class="btn whitebtn" id="disconnectBtn" style="margin-top:10px;width:100%;padding:12px;display:none" onclick="disconnectWallet()">Disconnect</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -293,7 +307,7 @@ function asset(id){return ASSETS.find(a=>a.id===id)}
 function renderAll(){renderVault();renderDust();renderAssets();renderHoldings();syncTicket();recalc()}
 const COLORS=['#D9A406','#8DC63F','#558B10','#F5D90A','#72B01D','#4C7216'];
 function renderVault(){
- if(!wallet){$('vaultTotal').textContent='—';$('alloc').innerHTML='<span>Connect Phantom to see your allocation</span>';$('allocBar').innerHTML='';return}
+ if(!wallet){$('vaultTotal').textContent='—';$('alloc').innerHTML='<span>Connect your wallet to see your allocation</span>';$('allocBar').innerHTML='';return}
  let total=0;const parts=ASSETS.map((a,i)=>{const v=a.price?bal(a.mint).ui*a.price:0;total+=v;return{a,v,c:COLORS[i]}}).filter(p=>p.v>0);
  $('vaultTotal').textContent=money(total);
  $('alloc').innerHTML=parts.length?parts.map(p=>'<span><i style="background:'+p.c+'"></i>'+p.a.sym+' <b>'+Math.round(p.v/total*100)+'%</b></span>').join(''):'<span>No RWA holdings yet. Buy fractional below.</span>';
@@ -327,7 +341,7 @@ async function loadDustMetadata(){
 }
 function renderDust(){
  const list=$('dustList');
- if(!wallet)list.innerHTML='<div style="grid-column:1/-1"><span class="sub">Connect Phantom — your held tokens will appear here.</span></div>';
+ if(!wallet)list.innerHTML='<div style="grid-column:1/-1"><span class="sub">Connect your wallet — your held tokens will appear here.</span></div>';
  else if(dustLoading&&!dustTokens.length)list.innerHTML='<div style="grid-column:1/-1"><span class="sub">Detecting tokens in your wallet…</span></div>';
  else if(!dustTokens.length)list.innerHTML='<div style="grid-column:1/-1"><span class="sub">No sweepable tokens held in this wallet.</span></div>';
  else list.innerHTML=dustTokens.map(d=>{const q=bal(d.mint).ui;const v=dustValue(d);
@@ -384,7 +398,7 @@ function guardQuote(q,a,usdIn){
 }
 function recalc(){const a=asset(sel),usd=amountUsd(),spec=quoteSpec();
  $('altFiat').textContent=cur==='USD'?'≈ Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'≈ $'+usd.toFixed(2);
- $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.inBalUi)+' '+spec.inSym:'Connect Phantom for balance';
+ $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.inBalUi)+' '+spec.inSym:'Connect wallet for balance';
  $('refPrice').textContent=a.price?money(a.price)+' / '+a.sym:'—';
  $('poolLiq').textContent=a.reserve?compact(a.reserve):'—';
  $('premium').textContent=(a.cg&&a.price&&a.poolPrice)?((a.poolPrice/a.price-1)*100>=0?'+':'')+((a.poolPrice/a.price-1)*100).toFixed(2)+'%':'pool-priced';
@@ -394,13 +408,13 @@ function recalc(){const a=asset(sel),usd=amountUsd(),spec=quoteSpec();
 function updateCta(){
  const spec=quoteSpec(),cta=$('cta');
  if(busy){cta.textContent='Working…';return}
- if(!wallet){cta.textContent='Connect Phantom to Swap';return}
+ if(!wallet){cta.textContent='Connect Wallet to Swap';return}
  if(spec.inRaw<=0){cta.textContent='Enter an amount';return}
  if(spec.inUi+spec.gasSol>spec.inBalUi){cta.textContent='Insufficient '+spec.inSym+' balance'+(spec.gasSol?' (keep 0.005 SOL for gas)':'');return}
  if(!lastQuote){cta.textContent='Getting Jupiter quote…';cta.disabled=false;return}
  if(quoteBlock){cta.textContent='Swap Blocked · Price Impact Too High';cta.disabled=true;cta.style.opacity='.55';cta.style.cursor='not-allowed';return}
  cta.disabled=false;cta.style.opacity='';cta.style.cursor='pointer';
- cta.textContent=(side==='buy'?'Swap '+money(amountUsd())+' into '+asset(sel).sym:'Sell '+money(amountUsd())+' of '+asset(sel).sym)+' · Sign in Phantom';
+ cta.textContent=(side==='buy'?'Swap '+money(amountUsd())+' into '+asset(sel).sym:'Sell '+money(amountUsd())+' of '+asset(sel).sym)+' · Sign in '+wname();
 }
 async function fetchQuote(){
  const a=asset(sel),spec=quoteSpec();
@@ -439,8 +453,8 @@ function checkAlerts(){
 }
 function openReview(title,sub,pay,get,minImpact,action){
  $('rTitle').textContent=title;$('rSub').innerHTML=numify(sub);$('rPay').textContent=pay;$('rGet').textContent=get;$('rPrice').textContent=minImpact;
- $('rNote').innerHTML=numify('Nothing is sent until you sign in Phantom. Check the mint and amount there before approving.');
- $('signBtn').disabled=false;$('signBtn').textContent='Sign & Send in Phantom';
+ $('rNote').innerHTML=numify('Nothing is sent until you sign in your wallet. Check the mint and amount there before approving.');
+ $('signBtn').disabled=false;$('signBtn').textContent='Sign & Send in '+wname();
  pendingAction=action;$('review').classList.add('open');
 }
 async function reviewBuy(){
@@ -461,7 +475,7 @@ async function reviewBuy(){
    const q2=await jget(JUP+'/quote?inputMint='+s2.inMint+'&outputMint='+s2.outMint+'&amount='+s2.inRaw+'&slippageBps=100');
    const g=guardQuote(q2,{dec:s2.outDec,price:s2.outPrice},s2.usdIn);
    if(g.blocked)throw new Error('Stopped: fresh quote price impact '+g.impact.toFixed(1)+'%. Nothing was signed.');
-   $('rNote').innerHTML=numify('Sign in Phantom: '+fmtQty(s2.inUi)+' '+s2.inSym+' → '+fmtQty(Number(q2.outAmount)/10**s2.outDec)+' '+s2.outSym+'…');
+   $('rNote').innerHTML=numify('Sign in '+wname()+': '+fmtQty(s2.inUi)+' '+s2.inSym+' → '+fmtQty(Number(q2.outAmount)/10**s2.outDec)+' '+s2.outSym+'…');
    return executeSwap(q2);
   });
 }
@@ -484,7 +498,7 @@ async function reviewSweep(){
  if(!quotes.length){toast('Sweep blocked: no safe Jupiter route into GLDx for '+skipped.join(', '));return}
  const t=quotes.reduce((s,x)=>s+dustValue(x.d),0);
  const out=quotes.reduce((s,x)=>s+Number(x.q.outAmount)/1e8,0);
- openReview('Confirm Dust Sweep',quotes.length+' safe swap(s) into Gold xStock. You sign each one in Phantom.'+(skipped.length?' Skipped for safety: '+skipped.join(', ')+'.':''),
+ openReview('Confirm Dust Sweep',quotes.length+' safe swap(s) into Gold xStock. You sign each one in your wallet.'+(skipped.length?' Skipped for safety: '+skipped.join(', ')+'.':''),
   quotes.map(x=>fmtQty(bal(x.d.mint).ui)+' '+x.d.sym).join(' + ')+' ('+money(t)+')',
   '≈ '+out.toFixed(6)+' GLDx (Jupiter quote)',
   '1% slippage per swap · max impact '+Math.max(...quotes.map(x=>x.g.impact)).toFixed(3)+'%',
@@ -495,21 +509,19 @@ async function reviewSweep(){
     const q=await jget(JUP+'/quote?inputMint='+d.mint+'&outputMint='+gldx.mint+'&amount='+bal(d.mint).raw+'&slippageBps=100');
     const g=guardQuote(q,gldx,dustValue(d));
     if(g.blocked)throw new Error('Sweep stopped: '+d.sym+' → GLDx price impact '+g.impact.toFixed(1)+'%. Nothing further was signed.');
-    $('rNote').innerHTML=numify('Sign the '+d.sym+' → GLDx swap in Phantom ('+fmtQty(Number(q.outAmount)/1e8)+' GLDx quoted)…');
+    $('rNote').innerHTML=numify('Sign the '+d.sym+' → GLDx swap in your wallet ('+fmtQty(Number(q.outAmount)/1e8)+' GLDx quoted)…');
     lastSig=await executeSwap(q);
    }
    return lastSig;
   });
 }
 async function executeSwap(quote){
- const provider=getProvider();if(!provider)throw new Error('Phantom not found');
+ if(!activeWallet)throw new Error('Wallet not connected');
  const r=await fetch(JUP+'/swap',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({quoteResponse:quote,userPublicKey:wallet,wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:'auto'})});
  const d=await r.json();if(!r.ok||!d.swapTransaction)throw new Error(d.error||'Jupiter swap build failed');
  const bytes=Uint8Array.from(atob(d.swapTransaction),c=>c.charCodeAt(0));
- const tx=window.solanaWeb3.VersionedTransaction.deserialize(bytes);
- const sent=await provider.signAndSendTransaction(tx);
- const sig=sent.signature||sent;
+ const sig=await walletSignAndSend(bytes);
  $('rNote').innerHTML=numify('Sent. Confirming onchain… '+sig.slice(0,8)+'…');
  let confirmed=false;
  for(let i=0;i<40;i++){
@@ -525,7 +537,7 @@ async function executeSwap(quote){
 }
 async function confirmSign(){
  if(!pendingAction||busy)return;busy=true;updateCta();
- const btn=$('signBtn');btn.disabled=true;btn.textContent='Waiting for Phantom…';
+ const btn=$('signBtn');btn.disabled=true;btn.textContent='Waiting for '+wname()+'…';
  try{
   const sig=await pendingAction();
   $('rTitle').textContent='Swap Confirmed';
@@ -536,7 +548,7 @@ async function confirmSign(){
   await loadBalances();lastQuote=null;quoteCtx='';fetchQuote();
  }catch(e){
   $('rNote').innerHTML=numify((e.sig?'Sent, confirmation pending: ':'Not sent: ')+(e.message||e))+(e.sig?' <a href="https://solscan.io/tx/'+esc(e.sig)+'" target="_blank" rel="noopener" style="color:#558B10;font-weight:700">View on Solscan ↗</a>':'');
-  btn.disabled=false;btn.textContent='Try Again in Phantom';
+  btn.disabled=false;btn.textContent='Try Again in '+wname();
  }
  busy=false;updateCta();
 }
@@ -555,38 +567,118 @@ async function openChart(){const a=asset(sel);
   
  }catch(e){$('mNote').innerHTML=numify('Chart unavailable right now ('+e.message+'). Live price above still applies.')} }
 function closeModal(){$('modal').classList.remove('open')}
-function getProvider(){
- if(window.phantom?.solana?.isPhantom)return window.phantom.solana;
- if(window.solana?.isPhantom)return window.solana;
- if(window.solflare?.isSolflare)return window.solflare;
- if(window.backpack?.isBackpack)return window.backpack;
- if(window.solana?.connect)return window.solana;
- return null;
+let activeWallet=null;const stdWallets=new Map();
+function wname(){return activeWallet?activeWallet.name:'Wallet'}
+function bs58enc(bytes){const A='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';let n=0n;for(const b of bytes)n=n*256n+BigInt(b);let out='';while(n>0n){out=A[Number(n%58n)]+out;n/=58n}for(const b of bytes){if(b===0)out='1'+out;else break}return out||'1'}
+function b64enc(bytes){let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(bin)}
+// Wallet Standard discovery: any Solana wallet implementing the standard registers itself.
+(function discoverStandard(){
+ const reg=(...ws)=>{for(const w of ws)if(w&&w.name&&w.features&&(w.chains||[]).some(c=>String(c).startsWith('solana:')))stdWallets.set(w.name,w)};
+ try{window.addEventListener('wallet-standard:register-wallet',e=>{try{e.detail({register:reg})}catch(_){}});
+ window.dispatchEvent(new CustomEvent('wallet-standard:app-ready',{detail:{register:reg}}))}catch(_){}
+})();
+const INJECTED=[
+ {name:'Phantom',install:'https://phantom.com/download',get:()=>window.phantom?.solana||(window.solana?.isPhantom?window.solana:null)},
+ {name:'Solflare',install:'https://solflare.com/download',get:()=>window.solflare?.isSolflare?window.solflare:(window.solana?.isSolflare?window.solana:null)},
+ {name:'OKX Wallet',install:'https://www.okx.com/web3',get:()=>window.okxwallet?.solana||((window.solana?.isOKExWallet||window.solana?.isOkxWallet)?window.solana:null)},
+ {name:'Backpack',install:'https://backpack.app/download',get:()=>window.backpack?.isBackpack?window.backpack:(window.solana?.isBackpack?window.solana:null)},
+ {name:'Glow',install:'https://glow.app',get:()=>window.glowSolana||(window.solana?.isGlow?window.solana:null)},
+ {name:'Trust Wallet',install:'https://trustwallet.com/download',get:()=>window.trustwallet?.solana||(window.solana?.isTrust?window.solana:null)},
+ {name:'Coinbase Wallet',install:'https://www.coinbase.com/wallet/downloads',get:()=>window.coinbaseSolana||(window.solana?.isCoinbaseWallet?window.solana:null)},
+];
+function detectedWallets(){
+ const out=[],seen=new Set(),names=new Set();
+ for(const w of INJECTED){let p=null;try{p=w.get()}catch(_){}
+  if(p&&p.connect&&!seen.has(p)){seen.add(p);names.add(w.name.toLowerCase());out.push({name:w.name,kind:'injected',provider:p,install:w.install})}
+  else if(!p)out.push({name:w.name,kind:'install',install:w.install})}
+ for(const w of stdWallets.values()){
+  if(names.has(w.name.toLowerCase())||out.some(o=>o.kind!=='install'&&o.name.toLowerCase()===w.name.toLowerCase()))continue;
+  if(w.features['standard:connect']&&(w.features['solana:signAndSendTransaction']||w.features['solana:signTransaction']))
+   out.push({name:w.name,kind:'standard',wallet:w,icon:w.icon})}
+ if(window.solana?.connect&&!seen.has(window.solana)&&!out.some(o=>o.kind==='injected'))out.push({name:'Solana Wallet',kind:'injected',provider:window.solana});
+ return out;
 }
-async function connectWallet(){
- const p=getProvider();
- if(wallet&&p){try{await p.disconnect()}catch(e){}wallet=null;balances={};solUi=0;
-  $('walletBtn').textContent='Connect Wallet';$('holdSub').textContent='Connect Phantom to load real balances from Solana RPC.';
-  renderAll();toast('Wallet disconnected');return}
- if(!p){toast('No Solana wallet detected. Install Phantom, Solflare or Backpack, or open this page in your wallet browser.');return}
- try{const r=await p.connect();wallet=r.publicKey.toString();
-  $('walletBtn').textContent=wallet.slice(0,4)+'…'+wallet.slice(-4)+' · Disconnect';
-  toast('Phantom connected. Loading real balances…');
+function openWalletPicker(){
+ const list=$('walletList');list.innerHTML='';
+ for(const w of detectedWallets()){
+  const b=document.createElement('button');b.className='wopt';
+  const icon=w.icon?'<img src="'+esc(w.icon)+'" alt="">':'<span class="wava">'+esc(w.name[0])+'</span>';
+  b.innerHTML=icon+'<span><b>'+esc(w.name)+'</b><small>'+(w.kind==='install'?'Not detected in this browser':'Detected · Solana')+'</small></span><span class="wtag'+(w.kind==='install'?' off':'')+'">'+(w.kind==='install'?'Install':'Connect')+'</span>';
+  b.onclick=()=>{if(w.kind==='install'){window.open(w.install,'_blank','noopener')}else connectWith(w)};
+  list.appendChild(b);
+ }
+ $('disconnectBtn').style.display=wallet?'block':'none';
+ $('walletModal').classList.add('open');
+}
+function connectWallet(){openWalletPicker()}
+function setWalletUI(){
+ $('walletBtn').textContent=wallet?wallet.slice(0,4)+'…'+wallet.slice(-4)+' · '+wname():'Connect Wallet';
+ if(!wallet)$('holdSub').textContent='Connect your Solana wallet to load real balances from Solana RPC.';
+}
+async function connectWith(entry,silent){
+ try{
+  let addr,account=null;
+  if(entry.kind==='standard'){
+   const r=await entry.wallet.features['standard:connect'].connect(silent?{silent:true}:undefined);
+   account=(r.accounts||[]).find(a=>(a.chains||[]).some(c=>String(c).startsWith('solana:')))||(r.accounts||[])[0];
+   if(!account)throw new Error('no account');addr=account.address;
+  }else{
+   const r=await entry.provider.connect(silent?{onlyIfTrusted:true}:undefined);
+   const pk=r?.publicKey||entry.provider.publicKey;if(!pk)throw new Error('no account');addr=pk.toString();
+  }
+  activeWallet={...entry,account};wallet=addr;
+  try{localStorage.setItem('pocketrwa-wallet',entry.name)}catch(_){}
+  $('walletModal').classList.remove('open');setWalletUI();
+  if(entry.kind==='injected')entry.provider.on?.('accountChanged',async pk=>{
+   if(activeWallet?.provider!==entry.provider)return;
+   wallet=pk?pk.toString():(entry.provider.publicKey?entry.provider.publicKey.toString():null);
+   setWalletUI();if(wallet)await loadBalances();else{balances={};solUi=0;renderAll()}});
+  if(entry.kind==='standard')entry.wallet.features['standard:events']?.on?.('change',async({accounts})=>{
+   if(activeWallet?.wallet!==entry.wallet)return;
+   account=(accounts||[])[0]||null;activeWallet.account=account;wallet=account?account.address:null;
+   setWalletUI();if(wallet)await loadBalances();else{balances={};solUi=0;renderAll()}});
+  if(!silent)toast(entry.name+' connected. Loading real balances…');
   await loadBalances();
- }catch(e){toast('Wallet connection cancelled')}
+ }catch(e){if(!silent)toast('Wallet connection cancelled')}
+}
+async function disconnectWallet(){
+ try{if(activeWallet?.kind==='standard')await activeWallet.wallet.features['standard:disconnect']?.disconnect();
+ else await activeWallet?.provider?.disconnect()}catch(_){}
+ activeWallet=null;wallet=null;balances={};solUi=0;
+ try{localStorage.removeItem('pocketrwa-wallet')}catch(_){}
+ $('walletModal').classList.remove('open');setWalletUI();renderAll();toast('Wallet disconnected');
+}
+async function walletSignAndSend(bytes){
+ const a=activeWallet;if(!a)throw new Error('Wallet not connected');
+ if(a.kind==='standard'){
+  const f=a.wallet.features;
+  if(f['solana:signAndSendTransaction']){
+   const r=await f['solana:signAndSendTransaction'].signAndSendTransaction({account:a.account,transaction:bytes,chain:'solana:mainnet'});
+   return bs58enc(r[0].signature);
+  }
+  const r=await f['solana:signTransaction'].signTransaction({account:a.account,transaction:bytes,chain:'solana:mainnet'});
+  return rpc('sendTransaction',[b64enc(r[0].signedTransaction),{encoding:'base64',skipPreflight:false,maxRetries:3}]);
+ }
+ const tx=window.solanaWeb3.VersionedTransaction.deserialize(bytes);
+ if(a.provider.signAndSendTransaction){
+  const sent=await a.provider.signAndSendTransaction(tx);
+  const sig=sent?.signature||sent;
+  return sig instanceof Uint8Array?bs58enc(sig):String(sig);
+ }
+ if(a.provider.signTransaction){
+  const signed=await a.provider.signTransaction(tx);
+  return rpc('sendTransaction',[b64enc(signed.serialize()),{encoding:'base64',skipPreflight:false,maxRetries:3}]);
+ }
+ throw new Error(a.name+' cannot sign transactions here');
 }
 (function init(){
  const savedAlerts=JSON.parse(localStorage.getItem('pocketrwa-alerts')||'[true,true]');
  document.querySelectorAll('#bodyAuto .switch input').forEach((el,i)=>el.checked=savedAlerts[i]!==false);
  weeklyChange(localStorage.getItem('pocketrwa-weekly')||10);
  $('weekly').value=localStorage.getItem('pocketrwa-weekly')||10;
- const p=getProvider();
- if(p){p.on?.('accountChanged',async pk=>{wallet=pk?pk.toString():null;
-   $('walletBtn').textContent=wallet?wallet.slice(0,4)+'…'+wallet.slice(-4)+' · Disconnect':'Connect Wallet';
-   if(wallet)await loadBalances();else{balances={};solUi=0;renderAll()}});
-  p.connect({onlyIfTrusted:true}).then(async r=>{wallet=r.publicKey.toString();
-   $('walletBtn').textContent=wallet.slice(0,4)+'…'+wallet.slice(-4)+' · Disconnect';await loadBalances()}).catch(()=>{});
- }
+ const saved=localStorage.getItem('pocketrwa-wallet');
+ if(saved){const entry=detectedWallets().find(w=>w.kind!=='install'&&w.name===saved);
+  if(entry)connectWith(entry,true)}
  loadLive();
 })();
 </script></body></html>
