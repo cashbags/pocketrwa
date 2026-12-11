@@ -67,7 +67,7 @@ select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600
 .amount input{border:0;padding:8px 0;font-size:20px;font-weight:800}
 .amount input:focus{outline:none}.amount span{color:#94A3B8;font-weight:800}
 .break{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:12.5px}
-.break div{display:flex;justify-content:space-between;gap:10px}.break span{color:#64748B}
+.break>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;min-height:20px}.break span{color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.break b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .cta{width:100%;padding:14px;border-radius:13px;border:0;background:#8DC63F;color:#16280a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .cta:hover{background:#9ed654}.fine{font-size:11px;color:#94A3B8;text-align:center;margin:0}
 .rule{border:1px solid #E2E8F0;background:#F8FAFC;border-radius:14px;padding:14px}
@@ -150,9 +150,9 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 <div class="presets"><button onclick="preset(5)">$5</button><button onclick="preset(15)">$15</button><button onclick="preset(50)">$50</button></div></div>
 <div class="amount"><span id="curSym">$</span><input type="number" id="amount" value="25" min="1" step="1" oninput="recalc()"><span class="sub num" id="altFiat" style="font-size:11px"></span></div></div>
 <div class="break">
-<div><span>Estimated shares received</span><b class="mono num" id="sharesOut">—</b></div>
-<div><span>CoinGecko reference price</span><b class="mono num" id="refPrice">—</b></div>
-<div><span>Onchain pool liquidity</span><b class="mono num" id="poolLiq">—</b></div>
+<div><span>Shares received</span><b class="mono num" id="sharesOut">—</b></div>
+<div><span>CoinGecko price</span><b class="mono num" id="refPrice">—</b></div>
+<div><span>Pool liquidity</span><b class="mono num" id="poolLiq">—</b></div>
 <div><span>Price source</span><b id="priceSrc">—</b></div>
 </div>
 <button class="cta" id="cta" onclick="reviewBuy()">Review Swap</button>
