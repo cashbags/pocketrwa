@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}:root{--grad:linear-gradient(92deg,#8DC63F,#C6D92E 55%,#F5D90A)}button{-webkit-appearance:none;appearance:none;color:#16280a;font-family:inherit;text-align:center}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFBEB;color:#1A2410;-webkit-font-smoothing:antialiased}
-a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num{font-variant-numeric:tabular-nums}
+a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num,body{font-variant-numeric:tabular-nums}
 header{position:sticky;top:0;z-index:30;background:#FFFBEBee;backdrop-filter:blur(10px);border-bottom:1px solid #E7E3C8}
 .hwrap{width:100%;max-width:1240px;margin-inline:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#4C7216 0%,#D9A406 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
@@ -225,10 +225,10 @@ const JUP='https://lite-api.jup.ag/swap/v1';
 let cur='USD',cat='all',sel='paxg',live={},cg={},idrRate=16000;
 let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false,quoteBlock='';
 const $=id=>document.getElementById(id);
-const money=(usd,d=2)=>cur==='IDR'?'Rp '+Math.round(usd*idrRate).toLocaleString('id-ID'):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const compact=usd=>usd>=1e6?'$'+(usd/1e6).toFixed(2)+'M':usd>=1e3?'$'+(usd/1e3).toFixed(1)+'k':money(usd);
+const money=usd=>cur==='IDR'?'Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const compact=usd=>usd>=1e6?'$'+(usd/1e6).toFixed(2)+'M':usd>=1e3?'$'+(usd/1e3).toFixed(2)+'k':money(usd);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtQty=q=>q===0?'0':q<0.001?q.toPrecision(3):q.toLocaleString('en-US',{maximumFractionDigits:6});
+const fmtQty=q=>q===0?'0.00':q<0.001?q.toPrecision(3):q.toLocaleString('en-US',{maximumFractionDigits:6});
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3400)}
 async function jget(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function rpc(method,params){
@@ -303,13 +303,13 @@ function renderAssets(){
  $('assetGrid').innerHTML=list.map(a=>'<button class="asset'+(a.id===sel?' sel':'')+'" onclick="selectAsset(\''+a.id+'\')">'+
  '<div class="top"><div class="id">'+(a.img?'<img src="'+esc(a.img)+'" alt="'+a.sym+' logo">':'')+
  '<div><h3>'+esc(a.name)+' <span class="sym mono">'+a.sym+'</span></h3><span class="badge">'+a.badge+'</span></div></div>'+
- '<div class="price"><b class="num">'+(a.price?money(a.price,a.price<10?4:2):'Unavailable')+'</b>'+
+ '<div class="price"><b class="num">'+(a.price?money(a.price):'Unavailable')+'</b>'+
  (a.change!=null?'<div class="num '+(a.change>=0?'up':'down')+'" style="font-size:11px;font-weight:700">'+(a.change>=0?'+':'')+a.change.toFixed(2)+'% 24h</div>':'<div style="font-size:11px;color:#9AA184">pool price</div>')+'</div></div>'+
  '<p>'+esc(a.desc)+'</p><div class="foot"><span>Pool liquidity <b class="num">'+(a.reserve?compact(a.reserve):'—')+'</b></span><span class="mono">'+a.mint.slice(0,4)+'…'+a.mint.slice(-4)+'</span></div></button>').join('');
 }
 function renderHoldings(){
  $('holdBody').innerHTML=ASSETS.map(a=>{const q=bal(a.mint).ui;return '<tr><td><div class="hold">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'')+'<div><b>'+esc(a.name)+'</b><div class="sub mono" style="font-size:10.5px">'+a.mint.slice(0,6)+'…'+a.mint.slice(-4)+'</div></div></div></td>'+
- '<td class="r mono num">'+fmtQty(q)+' '+a.sym+'</td><td class="r mono num">'+(a.price?money(a.price,a.price<10?4:2):'—')+'</td>'+
+ '<td class="r mono num">'+fmtQty(q)+' '+a.sym+'</td><td class="r mono num">'+(a.price?money(a.price):'—')+'</td>'+
  '<td class="r mono num"><b>'+(a.price?money(q*a.price):'—')+'</b></td>'+
  '<td class="r mono num '+(a.change>=0?'up':'down')+'">'+(a.change!=null?(a.change>=0?'+':'')+a.change.toFixed(2)+'%':'—')+'</td></tr>'}).join('');
 }
@@ -335,9 +335,9 @@ function guardQuote(q,a,usdIn){
  return{impact,loss,valueOut,blocked:worst>=5,warn:worst>=2};
 }
 function recalc(){const a=asset(sel),usd=amountUsd(),spec=inputSpec();
- $('altFiat').textContent=cur==='USD'?'≈ Rp '+Math.round(usd*idrRate).toLocaleString('id-ID'):'≈ $'+usd.toFixed(2);
+ $('altFiat').textContent=cur==='USD'?'≈ Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'≈ $'+usd.toFixed(2);
  $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.balUi)+' '+spec.sym:'Connect Phantom for balance';
- $('refPrice').textContent=a.price?money(a.price,a.price<10?4:2)+' / '+a.sym:'—';
+ $('refPrice').textContent=a.price?money(a.price)+' / '+a.sym:'—';
  $('poolLiq').textContent=a.reserve?compact(a.reserve):'—';
  updateCta();
  clearTimeout(quoteTimer);quoteTimer=setTimeout(fetchQuote,450);
@@ -472,7 +472,7 @@ async function confirmSign(){
 }
 async function openChart(){const a=asset(sel);
  $('mImg').src=a.img||'';$('mName').textContent=a.name+' ('+a.sym+')';$('mSub').textContent=a.badge+' · Solana mainnet';
- $('mPrice').textContent=a.price?money(a.price,a.price<10?4:2):'—';$('mMint').textContent=a.mint;
+ $('mPrice').textContent=a.price?money(a.price):'—';$('mMint').textContent=a.mint;
  $('modal').classList.add('open');$('mNote').textContent='Loading daily candles from GeckoTerminal…';
  try{const d=await jget('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+a.pool+'/ohlcv/day?limit=30');
   const rows=(d.data?.attributes?.ohlcv_list||[]).slice().reverse();const vals=rows.map(r=>r[4]);
