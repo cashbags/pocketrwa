@@ -11,10 +11,10 @@ Project name and one-line pitch:
 PocketRwa — Fractional gold, US stocks and treasury yield on Solana, priced live by CoinGecko.
 
 What role does CoinGecko API play in your project?
-CoinGecko is the pricing core: simple/price powers USD/IDR reference prices and 24h change, GeckoTerminal onchain multi-token verifies the six Solana RWA mints (PAXG, GLDx, SPYx, NVDAx, AAPLx, USDY) with official logos, pool liquidity and top pools, and pool OHLCV powers the asset charts. The Buy Fractional ticket shows the live reference price and pool depth next to a real Jupiter quote. Attributed in-app, no API key in frontend or repo, prices and balances never mocked.
+CoinGecko is the pricing core: simple/price powers USD/IDR reference prices and 24h change, GeckoTerminal onchain multi-token verifies the six Solana RWA mints (PAXG, GLDx, SPYx, NVDAx, AAPLx, USDY) with official logos, pool liquidity and top pools, and pool OHLCV powers the asset charts. The Buy/Sell ticket shows the live reference price, pool depth and pool-vs-CoinGecko premium next to a real Jupiter quote, and blocks fills with 5% or more price impact or value loss versus the CoinGecko reference (the PAXG Solana pool holds about $69, so it refuses that trap). Attributed in-app, no API key in frontend or repo, prices and balances never mocked.
 
 How does your app use Solana?
-Entirely Solana mainnet: Phantom connect loads real SOL, RWA and dust balances via RPC (SPL + Token-2022), verified RWA mint addresses on every card, and real swaps routed by the Jupiter aggregator that the user signs themselves in Phantom. The dust sweeper consolidates real BONK/POPCAT/WIF into PAXG with onchain confirmation and Solscan links. PocketRwa never holds keys or auto-signs.
+Entirely Solana mainnet: Wallet connect (Phantom, Solflare, Backpack) loads real SOL, RWA and dust balances via RPC (SPL + Token-2022), verified RWA mint addresses on every card, and real swaps routed by the Jupiter aggregator that the user signs themselves in Phantom. Buy and sell fractional RWA through Jupiter, re-quoted fresh before signing. The dust sweeper detects every token in the wallet, lists only what is held, and consolidates eligible dust into GLDx with onchain confirmation and Solscan links. PocketRwa never holds keys or auto-signs.
 
 Team members' X handles:
 @damaidams
