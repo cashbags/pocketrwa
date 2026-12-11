@@ -1,25 +1,33 @@
 # PocketRwa
 
 Fractional gold, US stocks/ETFs and treasury yield on Solana, priced live by CoinGecko.
+CoinGecko green (#8DC63F) primary theme with a green wallet logo.
 
-Live demo: https://cashbags.github.io/pocketrwa/
+Live app: https://cashbags.github.io/pocketrwa/
 
-## What it does
+## What it does (real, no demo balances)
+- Connect Phantom: real SOL, RWA and dust balances load from Solana mainnet RPC
+  (`getBalance` + `getTokenAccountsByOwner` for SPL and Token-2022)
 - Explore 6 verified Solana RWA mints: PAXG, GLDx, SPYx, NVDAx, AAPLx, USDY
-- Live prices, official logos and pool liquidity from CoinGecko simple/price and GeckoTerminal onchain multi-token
-- Buy Fractional ticket: amount in USD/IDR, estimated shares, reference price, pool liquidity, review-only (never signs)
-- Smart Dust-to-Gold Sweeper preview with live dust pricing
-- Auto-Save demo rules, asset chart modal from GeckoTerminal daily OHLCV
+- Live prices, official logos and pool liquidity from CoinGecko simple/price
+  and GeckoTerminal onchain multi-token
+- Buy Fractional: real Jupiter aggregator quote (out amount, minimum received,
+  price impact, route), then you sign and send the swap yourself in Phantom
+- Smart Dust-to-Gold Sweeper: your real BONK/POPCAT/WIF balances swapped into
+  PAXG via Jupiter, one Phantom signature per token, confirmed onchain
+- Price alerts checked locally against the live CoinGecko feed
 - API X-Ray judge drawer listing the exact live endpoints called
 
-## Honesty
-Vault quantities, dust amounts and auto-save rules are clearly labelled demo data.
-Every price, logo and liquidity figure is fetched live. No API key in frontend or repo.
-Optional Phantom connect is read-only.
+## Safety
+PocketRwa never holds keys and never auto-signs. Every swap is built by Jupiter
+and signed only by you in Phantom after a confirm screen showing amount, mint,
+minimum received and price impact. No API key in frontend or repo.
 
-## CoinGecko endpoints
+## Endpoints
 - `GET api.coingecko.com/api/v3/simple/price` USD/IDR + 24h change
 - `GET api.geckoterminal.com/api/v2/networks/solana/tokens/multi/{mints}` verified mints, logos, reserves
 - `GET api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day` chart candles
+- `POST api.mainnet-beta.solana.com` real wallet balances
+- `GET lite-api.jup.ag/swap/v1/quote` + `POST /swap` real quotes and swap transactions
 
 Data by CoinGecko. Not financial advice.
