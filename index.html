@@ -26,7 +26,7 @@ main{width:100%;max-width:1240px;margin-inline:auto;padding:22px 18px 8px;displa
 .card{min-width:0;max-width:100%;background:#fff;border:1px solid #E7E3C8;border-radius:18px;box-shadow:0 1px 2px #1a241008,0 6px 20px -8px #1a241014;padding:20px}
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:18px;width:100%;margin-inline:auto;justify-items:center}.hero>*{width:100%;min-width:0}
 .eyebrow{min-width:0;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B7256}
-.card>.rowb:first-child{flex-wrap:nowrap}.livebadge{white-space:nowrap;flex:none;margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FEF9C3;color:#854D0E;border:1px solid #FDE68A;padding:2px 8px;border-radius:999px}
+.card>.rowb:first-child,.holdhead{flex-wrap:nowrap;align-items:flex-start;width:100%}.holdhead{padding:20px 20px 12px}.livebadge{white-space:nowrap;flex:none;margin-left:auto;align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FEF9C3;color:#854D0E;border:1px solid #FDE68A;padding:2px 8px;border-radius:999px}
 .big{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
 .sub{color:#6B7256;font-size:13px;line-height:1.55}
 .alloc{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6B7256}
@@ -92,7 +92,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 .toast{position:fixed;bottom:20px;right:20px;z-index:70;background:var(--grad);color:#16280a;font-size:12.5px;font-weight:600;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.hero,.work{grid-template-columns:1fr}.ticket{position:static}}
 @media(max-width:640px){.hwrap{position:relative;justify-content:flex-start;padding-inline:14px}.controls{justify-content:center;width:100%;gap:6px}.controls .btn{padding:7px 9px;font-size:11px}.seg button{padding:5px 8px;font-size:11px}.brand{justify-content:flex-start;margin-inline:0}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
-@media(max-width:560px){.break span{white-space:normal}.break>div{gap:8px}.livebadge{white-space:nowrap;font-size:9px;padding:2px 7px}.eyebrow{font-size:10px}.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
+@media(max-width:560px){.holdhead{padding:16px 16px 12px}.break span{white-space:normal}.break>div{gap:8px}.livebadge{white-space:nowrap;font-size:9px;padding:2px 7px}.eyebrow{font-size:10px}.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
 <header><div class="hwrap">
 <div class="brand">
@@ -175,7 +175,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 </section>
 
 <section class="card" style="padding:0;overflow:hidden">
-<div class="rowb" style="padding:18px 20px 12px"><div><h2 style="margin:0;font-size:17px">Your RWA Vault Holdings</h2><p class="sub" style="margin:3px 0 0" id="holdSub">Connect Phantom to load real balances from Solana RPC.</p></div><span class="livebadge">Onchain</span></div>
+<div class="rowb holdhead"><div><h2 style="margin:0;font-size:17px">Your RWA Vault Holdings</h2><p class="sub" style="margin:3px 0 0" id="holdSub">Connect Phantom to load real balances from Solana RPC.</p></div><span class="livebadge">Onchain</span></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Tokenized Asset</th><th class="r">Your Balance</th><th class="r">Live Price</th><th class="r">Current Value</th><th class="r">24h</th></tr></thead>
 <tbody id="holdBody"></tbody></table></div>
 </section>
