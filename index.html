@@ -2,13 +2,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PocketRwa — Fractional Gold, Stocks and Treasury Yield on Solana</title>
 <meta name="description" content="Fractional real-world assets on Solana with live CoinGecko prices and onchain pool checks.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%2713%27 y=%274%27 width=%2719%27 height=%2713%27 rx=%273%27 fill=%27%238DC63F%27/%3E%3Cpath d=%27M7 15a6 6 0 0 1 6-5h25a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17a2 2 0 0 1 2-2Z%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M28 19h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H28a7 7 0 0 1 0-15Z%27 fill=%27%2360A5FA%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%273.4%27 fill=%27%23EFF6FF%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%271.6%27 fill=%27%238DC63F%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%2713%27 y=%274%27 width=%2719%27 height=%2713%27 rx=%273%27 fill=%27%238DC63F%27/%3E%3Cpath d=%27M7 15a6 6 0 0 1 6-5h25a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17a2 2 0 0 1 2-2Z%27 fill=%27%23558B10%27/%3E%3Cpath d=%27M28 19h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H28a7 7 0 0 1 0-15Z%27 fill=%27%23EAB308%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%273.4%27 fill=%27%23FFFBEB%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%271.6%27 fill=%27%238DC63F%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F8FAFC;color:#0F172A;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFBEB;color:#0F172A;-webkit-font-smoothing:antialiased}
 a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num{font-variant-numeric:tabular-nums}
-header{position:sticky;top:0;z-index:30;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid #E2E8F0}
+header{position:sticky;top:0;z-index:30;background:#FFFBEBee;backdrop-filter:blur(10px);border-bottom:1px solid #E2E8F0}
 .hwrap{max-width:1240px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#4C7216 0%,#0EA5E9 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
 .brand small{display:block;color:#64748B;font-size:10.5px}.brand small b{color:#5d8a1e;font-size:10.5px}
@@ -26,16 +26,16 @@ main{max-width:1240px;margin:auto;padding:22px 18px 8px;display:grid;gap:18px}
 .card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 1px 2px #0f172a08,0 6px 20px -8px #0f172a14;padding:20px}
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:18px}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#64748B}
-.livebadge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;padding:2px 8px;border-radius:999px}
+.livebadge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FEF9C3;color:#854D0E;border:1px solid #FDE68A;padding:2px 8px;border-radius:999px}
 .big{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
 .sub{color:#64748B;font-size:13px;line-height:1.55}
 .alloc{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#64748B}
 .alloc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 .alloc b{color:#0F172A}
 .spark{margin-top:14px;border-top:1px solid #F1F5F9;padding-top:10px}
-.sweep{position:relative;overflow:hidden}.sweep::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#558B10,#A3D65C,#8DC63F)}
+.sweep{position:relative;overflow:hidden}.sweep::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#558B10,#8DC63F,#F5D90A)}
 .dust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.dust>div{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#94A3B8}
+.dust>div{background:#FFFDF5;border:1px solid #E2E8F0;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#94A3B8}
 .dust img{width:34px;height:34px;border-radius:50%;flex:none}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#475569}
 .work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
@@ -57,7 +57,7 @@ main{max-width:1240px;margin:auto;padding:22px 18px 8px;display:grid;gap:18px}
 .tabs button{font:inherit;font-size:12.5px;font-weight:700;padding:9px;border-radius:11px;border:1px solid transparent;background:transparent;color:#64748B;cursor:pointer}
 .tabs button.on{background:#fff;color:#0F172A;border-color:#E2E8F0;box-shadow:0 1px 3px #0f172a14}
 .tbody{padding:18px;display:grid;gap:14px}
-.selasset{display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px}
+.selasset{display:flex;justify-content:space-between;align-items:center;background:#FFFDF5;border:1px solid #E2E8F0;border-radius:14px;padding:12px}
 .selasset .id{display:flex;gap:10px;align-items:center}.selasset img{width:38px;height:38px;border-radius:50%}
 label{font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:6px}
 select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600;padding:11px 12px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0F172A}
@@ -66,10 +66,10 @@ select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600
 .amount{display:flex;align-items:center;gap:6px;border:1px solid #E2E8F0;border-radius:12px;padding:4px 12px}
 .amount input{border:0;padding:8px 0;font-size:20px;font-weight:800}
 .amount input:focus{outline:none}.amount span{color:#94A3B8;font-weight:800}
-.break{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:12.5px}
+.break{background:#FFFDF5;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:12.5px}
 .break>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;min-height:20px}.break span{color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.break b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;flex:none}
-.cta{width:100%;padding:14px;border-radius:13px;border:0;background:#8DC63F;color:#16280a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.cta:hover{background:#9ed654}.fine{font-size:11px;color:#94A3B8;text-align:center;margin:0}
+.cta{width:100%;padding:14px;border-radius:13px;border:0;background:linear-gradient(92deg,#8DC63F,#C6D92E 55%,#F5D90A);color:#16280a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.cta:hover{filter:brightness(1.05)}.fine{font-size:11px;color:#94A3B8;text-align:center;margin:0}
 .rule{border:1px solid #E2E8F0;background:#F8FAFC;border-radius:14px;padding:14px}
 .rule .rowb{align-items:flex-start}.rule p{margin:4px 0 0;color:#64748B;font-size:12px;line-height:1.5}
 .switch{position:relative;width:38px;height:22px;flex:none}.switch input{opacity:0;width:0;height:0}
@@ -96,7 +96,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 </style></head><body>
 <header><div class="hwrap">
 <div class="brand">
-<svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="PocketRwa wallet logo"><defs><linearGradient id="walletGreen" x1="4" y1="8" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A3D65C"/><stop offset=".52" stop-color="#558B10"/><stop offset="1" stop-color="#2F4D0A"/></linearGradient><linearGradient id="walletFlap" x1="27" y1="18" x2="45" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8DC63F"/><stop offset="1" stop-color="#4C7216"/></linearGradient></defs><!-- RWA cards peeking from the pocket --><rect x="13" y="4.5" width="19" height="13" rx="3" transform="rotate(-7 22.5 11)" fill="#8DC63F"/><rect x="17" y="6.5" width="19" height="13" rx="3" transform="rotate(5 26.5 13)" fill="#E1F8CB"/><path d="M21 11.2h8M21 14.4h5.5" stroke="#558B10" stroke-width="1.8" stroke-linecap="round"/><!-- green wallet glyph body --><path d="M7 15.5A5.5 5.5 0 0 1 12.5 10H38a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17.5A2.5 2.5 0 0 1 7 15.5Z" fill="url(#walletGreen)"/><path d="M5 18.2C13.5 21 21.5 22 29 21.2c5-.5 9.5-1.9 14-4V35a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7Z" fill="#3F610F" opacity=".28"/><!-- pocket flap + clasp --><path d="M28.5 19.5H40a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H28.5a7 7 0 0 1 0-14Z" fill="url(#walletFlap)"/><circle cx="33.5" cy="26.5" r="3.4" fill="#F2FCE8"/><circle cx="33.5" cy="26.5" r="1.55" fill="#8DC63F"/><!-- RWA vault bars --><path d="M12.5 34.5v-5M17.5 34.5v-8M22.5 34.5v-6.2" stroke="#D9F0B8" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 36.8h14" stroke="#8DC63F" stroke-width="2.2" stroke-linecap="round"/></svg>
+<svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="PocketRwa wallet logo"><defs><linearGradient id="walletGreen" x1="4" y1="8" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A3D65C"/><stop offset=".55" stop-color="#72B01D"/><stop offset="1" stop-color="#D9A406"/></linearGradient><linearGradient id="walletFlap" x1="27" y1="18" x2="45" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5D90A"/><stop offset="1" stop-color="#8DC63F"/></linearGradient></defs><!-- RWA cards peeking from the pocket --><rect x="13" y="4.5" width="19" height="13" rx="3" transform="rotate(-7 22.5 11)" fill="#8DC63F"/><rect x="17" y="6.5" width="19" height="13" rx="3" transform="rotate(5 26.5 13)" fill="#E1F8CB"/><path d="M21 11.2h8M21 14.4h5.5" stroke="#558B10" stroke-width="1.8" stroke-linecap="round"/><!-- green wallet glyph body --><path d="M7 15.5A5.5 5.5 0 0 1 12.5 10H38a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17.5A2.5 2.5 0 0 1 7 15.5Z" fill="url(#walletGreen)"/><path d="M5 18.2C13.5 21 21.5 22 29 21.2c5-.5 9.5-1.9 14-4V35a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7Z" fill="#3F610F" opacity=".28"/><!-- pocket flap + clasp --><path d="M28.5 19.5H40a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H28.5a7 7 0 0 1 0-14Z" fill="url(#walletFlap)"/><circle cx="33.5" cy="26.5" r="3.4" fill="#F2FCE8"/><circle cx="33.5" cy="26.5" r="1.55" fill="#8DC63F"/><!-- RWA vault bars --><path d="M12.5 34.5v-5M17.5 34.5v-8M22.5 34.5v-6.2" stroke="#D9F0B8" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 36.8h14" stroke="#8DC63F" stroke-width="2.2" stroke-linecap="round"/></svg>
 <div><b class="wordmark">Pocket<span>Rwa</span></b> <span class="pill"><span class="dot"></span>Solana Mainnet</span>
 <small>Market and onchain data powered by <b>CoinGecko API</b></small></div></div>
 <div class="controls">
@@ -181,7 +181,7 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 </section>
 </main>
 
-<footer><span><b class="wordmark" style="font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(92deg,#4C7216 0%,#72B01D 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent">PocketRwa</b> · Built on Solana for Superteam Earn Long Tail</span>
+<footer><span><b class="wordmark" style="font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(92deg,#4C7216 0%,#8DC63F 52%,#D9A406 100%);-webkit-background-clip:text;background-clip:text;color:transparent">PocketRwa</b> · Built on Solana for Superteam Earn Long Tail</span>
 <a class="cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Market and Onchain Data powered by CoinGecko API</a></footer>
 
 <div class="backdrop" id="backdrop" onclick="toggleXray()"></div>
@@ -296,7 +296,7 @@ async function loadLive(manual){
 }
 function asset(id){return ASSETS.find(a=>a.id===id)}
 function renderAll(){renderVault();renderDust();renderAssets();renderHoldings();syncTicket();recalc()}
-const COLORS=['#D97706','#8DC63F','#558B10','#4C7216','#72B01D','#2F4D0A'];
+const COLORS=['#D9A406','#8DC63F','#558B10','#F5D90A','#72B01D','#4C7216'];
 function renderVault(){
  if(!wallet){$('vaultTotal').textContent='—';$('alloc').innerHTML='<span>Connect Phantom to see your allocation</span>';$('allocBar').innerHTML='';return}
  let total=0;const parts=ASSETS.map((a,i)=>{const v=a.price?bal(a.mint).ui*a.price:0;total+=v;return{a,v,c:COLORS[i]}}).filter(p=>p.v>0);
