@@ -7,6 +7,16 @@ positions on Solana, with the numbers right and the risk visible.
 
 Live app: https://cashbags.github.io/pocketrwa/
 
+## Screenshots
+
+Live CoinGecko prices on Solana mainnet, captured on device 11 Dec 2026.
+
+| RWA vault | Dust-to-Gold sweeper |
+| --- | --- |
+| ![PocketRwa vault with live CoinGecko prices](docs/screenshots/01-vault.jpg) | ![Smart Dust-to-Gold Sweeper into GLDx](docs/screenshots/02-dust-sweeper.jpg) |
+| Explore tokenized assets | RWA holdings |
+| ![Explore tokenized assets with live pool prices](docs/screenshots/03-explore-assets.jpg) | ![RWA vault holdings from Solana RPC](docs/screenshots/04-holdings.jpg) |
+
 ## Run it
 
 No build step and no API key needed. It is one static page:
