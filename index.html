@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}:root{--grad:linear-gradient(92deg,#8DC63F,#C6D92E 55%,#F5D90A)}button{-webkit-appearance:none;appearance:none;color:#16280a;font-family:inherit;text-align:center}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFBEB;color:#1A2410;-webkit-font-smoothing:antialiased}
-a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num,body{font-variant-numeric:tabular-nums}
+a{color:inherit}.mono,.num,input[type=number],.presets button{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}body{font-variant-numeric:tabular-nums}
 header{position:sticky;top:0;z-index:30;background:#FFFBEBee;backdrop-filter:blur(10px);border-bottom:1px solid #E7E3C8}
 .hwrap{width:100%;max-width:1240px;margin-inline:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#4C7216 0%,#D9A406 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
@@ -117,7 +117,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 </div>
 <div class="card sweep">
 <div class="rowb"><span class="pill">Smart Dust-to-Gold Sweeper</span><span class="livebadge">Wallet dust</span></div>
-<h2 style="margin:12px 0 4px;font-size:19px">Turn <span id="dustTotal">—</span> of idle meme dust into Paxos Gold</h2>
+<h2 style="margin:12px 0 4px;font-size:19px">Turn <span class="num" id="dustTotal">—</span> of idle meme dust into Paxos Gold</h2>
 <p class="sub">Your real BONK, POPCAT and WIF balances from Solana RPC, priced live by CoinGecko. Sweep swaps each into PAXG via Jupiter; you sign every transaction in Phantom.</p>
 <div class="dust" id="dustList"></div>
 <div class="rowb" style="font-size:12.5px"><span class="sub">Estimated gold received (CoinGecko)</span><b class="mono num" id="dustQuote">—</b></div>
