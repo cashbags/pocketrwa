@@ -118,11 +118,11 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 </div>
 <div class="card sweep">
 <div class="rowb"><span class="pill">Smart Dust-to-Gold Sweeper</span><span class="livebadge">Wallet dust</span></div>
-<h2 style="margin:12px 0 4px;font-size:19px">Turn <span class="num" id="dustTotal">—</span> of idle meme dust into Paxos Gold</h2>
-<p class="sub">Your real BONK, POPCAT and WIF balances from Solana RPC, priced live by CoinGecko. Sweep swaps each into PAXG via Jupiter; you sign every transaction in Phantom.</p>
+<h2 style="margin:12px 0 4px;font-size:19px">Turn <span class="num" id="dustTotal">—</span> of idle meme dust into Gold xStock</h2>
+<p class="sub">Your real BONK, POPCAT and WIF balances from Solana RPC, priced live by CoinGecko. Sweep swaps each into GLDx via Jupiter; you sign every transaction in Phantom.</p>
 <div class="dust" id="dustList"></div>
 <div class="rowb" style="font-size:12.5px"><span class="sub">Estimated gold received (CoinGecko)</span><b class="mono num" id="dustQuote">—</b></div>
-<button class="cta" style="margin-top:12px" onclick="reviewSweep()">Sweep Dust into PAXG</button>
+<button class="cta" style="margin-top:12px" onclick="reviewSweep()">Sweep Dust into GLDx</button>
 </div>
 </section>
 
@@ -144,6 +144,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div class="tbody" id="bodyBuy">
 <div class="selasset"><div class="id"><img id="tImg" alt=""><div><b id="tName">—</b> <span class="sym mono" id="tSym"></span><div class="sub" id="tSub" style="font-size:11px"></div></div></div>
 <button class="btn whitebtn" onclick="openChart()">Chart</button></div>
+<div><label for="assetSel">Choose asset</label><select id="assetSel" onchange="selectAsset(this.value)"></select></div>
 <div><div class="rowb"><label for="funding">Pay with</label><span class="sub" id="fundBal" style="font-size:11px"></span></div>
 <select id="funding" onchange="recalc()"><option value="USDC">USDC Stablecoin</option><option value="SOL">Solana SOL</option></select></div>
 <div><label for="amount">Investment Amount (<span id="curCode">USD</span>)</label>
@@ -163,10 +164,10 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 </div>
 <div class="tbody" id="bodyAuto" hidden>
 <div><h3 style="margin:0">Price Alerts</h3><p class="sub">Local alerts checked against the live CoinGecko feed while this page is open. Saved in your browser; no transaction is sent automatically.</p></div>
-<div class="rule"><div class="rowb"><div><b style="font-size:13px">Friday Payday S&amp;P 500 Save</b><p>Remind me to save <b id="ruleAmt">$10</b> every Friday into SPYx.</p></div>
+<div class="rule"><div class="rowb"><div><b style="font-size:13px">Friday Payday S&amp;P <span class="num">500</span> Save</b><p>Remind me to save <b class="mono num" id="ruleAmt">$10</b> every Friday into SPYx.</p></div>
 <label class="switch"><input type="checkbox" checked onchange="saveAlert(this)"><i></i></label></div>
-<div class="rowb" style="margin-top:10px;font-size:12px"><span class="sub">Illustrative 1-year value at 9% (not a promise)</span><b class="mono num" id="ruleProj">—</b></div></div>
-<div class="rule"><div class="rowb"><div><b style="font-size:13px">Meme Gain Profit-Lock</b><p>Alert when a dust token gains above 15% in 24h so you can sweep profits into PAXG, using the CoinGecko 24h feed.</p></div>
+<div class="rowb" style="margin-top:10px;font-size:12px"><span class="sub">Illustrative <span class="num">1</span>-year value at <span class="num">9%</span> (not a promise)</span><b class="mono num" id="ruleProj">—</b></div></div>
+<div class="rule"><div class="rowb"><div><b style="font-size:13px">Meme Gain Profit-Lock</b><p>Alert when a dust token gains above <span class="num">15%</span> in <span class="num">24h</span> so you can sweep profits into GLDx, using the CoinGecko <span class="num">24h</span> feed.</p></div>
 <label class="switch"><input type="checkbox" checked onchange="saveAlert(this)"><i></i></label></div></div>
 <div><div class="rowb"><label for="weekly">Weekly save amount</label><b class="mono num" id="weeklyLbl">$10 / week</b></div>
 <input type="range" id="weekly" min="5" max="100" step="5" value="10" oninput="weeklyChange(this.value)"></div>
@@ -223,14 +224,15 @@ const USDC_MINT='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const SOL_MINT='So11111111111111111111111111111111111111112';
 const RPCS=['https://api.mainnet-beta.solana.com','https://solana-rpc.publicnode.com','https://solana.drpc.org'];
 const JUP='https://lite-api.jup.ag/swap/v1';
-let cur='USD',cat='all',sel='paxg',live={},cg={},idrRate=16000;
+let cur='USD',cat='all',sel='gldx',live={},cg={},idrRate=16000;
 let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false,quoteBlock='';
 const $=id=>document.getElementById(id);
 const money=usd=>cur==='IDR'?'Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const compact=usd=>usd>=1e6?'$'+(usd/1e6).toFixed(2)+'M':usd>=1e3?'$'+(usd/1e3).toFixed(2)+'k':money(usd);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtQty=q=>q===0?'0.00':q<0.001?q.toPrecision(3):q.toLocaleString('en-US',{maximumFractionDigits:6});
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3400)}
+const numify=s=>esc(s).replace(/(\$|Rp\s?)?\d(?:[\d.,]*\d)?(?:%|h\b)?/g,m=>'<span class="num">'+m+'</span>');
+let toastT;function toast(m){const t=$('toast');t.innerHTML=numify(m);t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3400)}
 async function jget(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function rpc(method,params){
  let lastErr;
@@ -297,7 +299,7 @@ function dustTotalUsd(){return DUST.reduce((s,d)=>s+dustValue(d),0)}
 function renderDust(){
  $('dustList').innerHTML=DUST.map(d=>{const q=bal(d.mint).ui;return '<div><div class="dl"><img src="'+d.img+'" alt="'+d.sym+' logo"><b>'+d.sym+'</b></div><div class="dr"><b class="num">'+money(dustValue(d))+'</b><span class="num">'+fmtQty(q)+' '+d.sym+'</span></div></div>'}).join('');
  const t=dustTotalUsd();$('dustTotal').textContent=wallet?money(t):'—';
- const paxg=asset('paxg');$('dustQuote').textContent=wallet&&t&&paxg.price?'≈ '+(t/paxg.price).toFixed(6)+' PAXG':'—';
+ const paxg=asset('gldx');$('dustQuote').textContent=wallet&&t&&paxg.price?'≈ '+(t/paxg.price).toFixed(6)+' GLDx':'—';
 }
 function renderAssets(){
  const list=ASSETS.filter(a=>cat==='all'||a.cat===cat);
@@ -316,7 +318,7 @@ function renderHoldings(){
 }
 function filterAssets(c){cat=c;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));renderAssets()}
 function selectAsset(id){sel=id;renderAssets();syncTicket();recalc()}
-function syncTicket(){const a=asset(sel);$('tImg').src=a.img||'';$('tName').textContent=a.name;$('tSym').textContent=a.sym;$('tSub').textContent=a.badge+' · '+a.mint.slice(0,6)+'…'+a.mint.slice(-4)}
+function syncTicket(){const a=asset(sel);const dd=$('assetSel');if(dd&&!dd.options.length)dd.innerHTML=ASSETS.map(x=>'<option value="'+x.id+'">'+x.name+' ('+x.sym+')</option>').join('');if(dd)dd.value=sel;$('tImg').src=a.img||'';$('tName').textContent=a.name;$('tSym').textContent=a.sym;$('tSub').textContent=a.badge+' · '+a.mint.slice(0,6)+'…'+a.mint.slice(-4)}
 function setCurrency(c){cur=c;$('curUSD').classList.toggle('on',c==='USD');$('curIDR').classList.toggle('on',c==='IDR');
  $('curCode').textContent=c;$('curSym').textContent=c==='IDR'?'Rp':'$';
  const amt=parseFloat($('amount').value)||0;$('amount').value=c==='IDR'?Math.round(amt*idrRate):Math.round(amt/idrRate*100)/100;renderAll()}
@@ -370,7 +372,7 @@ async function fetchQuote(){
   $('impact').style.color=g.blocked?'#DC2626':g.warn?'#B45309':'';
   quoteBlock=g.blocked?'Swap blocked: price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?' and you would receive only '+money(g.valueOut)+' of value for '+money(amountUsd()):'')+'. This pool is too thin ('+(a.reserve?compact(a.reserve):'low')+' liquidity). Try a much smaller amount or another asset.':'';
   const qw=$('quoteWarn');qw.hidden=!(g.blocked||g.warn);
-  qw.textContent=g.blocked?quoteBlock:(g.warn?'Warning: high price impact ('+g.impact.toFixed(2)+'%). Check the received amount carefully before signing.':'');
+  qw.innerHTML=numify(g.blocked?quoteBlock:(g.warn?'Warning: high price impact ('+g.impact.toFixed(2)+'%). Check the received amount carefully before signing.':''));
   $('route').textContent=(q.routePlan||[]).map(r=>r.swapInfo?.label).filter(Boolean).join(' → ')||'Jupiter';
   
  }catch(e){lastQuote=null;quoteCtx='';quoteBlock='';$('quoteWarn').hidden=true;
@@ -386,11 +388,11 @@ function saveAlert(el){localStorage.setItem('pocketrwa-alerts',JSON.stringify([.
 function saveAlerts(){saveAlert({checked:true});toast('Alerts saved in this browser')}
 function checkAlerts(){
  const saved=JSON.parse(localStorage.getItem('pocketrwa-alerts')||'[true,true]');
- if(saved[1])for(const d of DUST){const ch=cg[d.cg]?.usd_24h_change;if(ch>15)toast(d.sym+' is up '+ch.toFixed(1)+'% in 24h. Consider sweeping profit into PAXG.')}
+ if(saved[1])for(const d of DUST){const ch=cg[d.cg]?.usd_24h_change;if(ch>15)toast(d.sym+' is up '+ch.toFixed(1)+'% in 24h. Consider sweeping profit into GLDx.')}
 }
 function openReview(title,sub,pay,get,minImpact,action){
- $('rTitle').textContent=title;$('rSub').textContent=sub;$('rPay').textContent=pay;$('rGet').textContent=get;$('rPrice').textContent=minImpact;
- $('rNote').textContent='Nothing is sent until you sign in Phantom. Check the mint and amount there before approving.';
+ $('rTitle').textContent=title;$('rSub').innerHTML=numify(sub);$('rPay').textContent=pay;$('rGet').textContent=get;$('rPrice').textContent=minImpact;
+ $('rNote').innerHTML=numify('Nothing is sent until you sign in Phantom. Check the mint and amount there before approving.');
  $('signBtn').disabled=false;$('signBtn').textContent='Sign & Send in Phantom';
  pendingAction=action;$('review').classList.add('open');
 }
@@ -412,23 +414,23 @@ async function reviewSweep(){
  if(!wallet){await connectWallet();return}
  const items=DUST.filter(d=>bal(d.mint).ui>0&&dustValue(d)>=0.10);
  if(!items.length){toast('No sweepable dust: need at least $0.10 of BONK, POPCAT or WIF');return}
- const paxg=asset('paxg'),t=dustTotalUsd();
- openReview('Confirm Dust Sweep',items.length+' swap(s) into Paxos Gold. You sign each one in Phantom.',
+ const paxg=asset('gldx'),t=dustTotalUsd();
+ openReview('Confirm Dust Sweep',items.length+' swap(s) into Gold xStock. You sign each one in Phantom.',
   items.map(d=>fmtQty(bal(d.mint).ui)+' '+d.sym).join(' + ')+' ('+money(t)+')',
-  paxg.price?'≈ '+(t/paxg.price).toFixed(6)+' PAXG (CoinGecko estimate)':'—',
+  paxg.price?'≈ '+(t/paxg.price).toFixed(6)+' GLDx (CoinGecko estimate)':'—',
   '1% slippage per swap',
   async()=>{
    const quotes=[];
    for(const d of items){
-    $('rNote').textContent='Quoting '+d.sym+' → PAXG via Jupiter…';
+    $('rNote').innerHTML=numify('Quoting '+d.sym+' → GLDx via Jupiter…');
     const q=await jget(JUP+'/quote?inputMint='+d.mint+'&outputMint='+paxg.mint+'&amount='+bal(d.mint).raw+'&slippageBps=100');
     const g=guardQuote(q,paxg,dustValue(d));
-    if(g.blocked)throw new Error('Sweep blocked: '+d.sym+' → PAXG price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?', value loss '+g.loss.toFixed(1)+'%':'')+'. PAXG pool too thin; nothing was signed.');
+    if(g.blocked)throw new Error('Sweep blocked: '+d.sym+' → GLDx price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?', value loss '+g.loss.toFixed(1)+'%':'')+'. GLDx pool too thin; nothing was signed.');
     quotes.push({d,q});
    }
    let lastSig='';
    for(const {d,q} of quotes){
-    $('rNote').textContent='Sign the '+d.sym+' → PAXG swap in Phantom ('+fmtQty(Number(q.outAmount)/1e6)+' PAXG quoted)…';
+    $('rNote').innerHTML=numify('Sign the '+d.sym+' → GLDx swap in Phantom ('+fmtQty(Number(q.outAmount)/1e8)+' GLDx quoted)…');
     lastSig=await executeSwap(q);
    }
    return lastSig;
@@ -443,7 +445,7 @@ async function executeSwap(quote){
  const tx=window.solanaWeb3.VersionedTransaction.deserialize(bytes);
  const sent=await provider.signAndSendTransaction(tx);
  const sig=sent.signature||sent;
- $('rNote').textContent='Sent. Confirming onchain… '+sig.slice(0,8)+'…';
+ $('rNote').innerHTML=numify('Sent. Confirming onchain… '+sig.slice(0,8)+'…');
  for(let i=0;i<30;i++){
   await new Promise(res=>setTimeout(res,1500));
   try{const st=await rpc('getSignatureStatuses',[[sig],{searchTransactionHistory:true}]);
@@ -466,7 +468,7 @@ async function confirmSign(){
   toast('Swap confirmed onchain');
   await loadBalances();lastQuote=null;quoteCtx='';fetchQuote();
  }catch(e){
-  $('rNote').textContent='Not sent: '+(e.message||e);
+  $('rNote').innerHTML=numify('Not sent: '+(e.message||e));
   btn.disabled=false;btn.textContent='Try Again in Phantom';
  }
  busy=false;updateCta();
@@ -482,9 +484,9 @@ async function openChart(){const a=asset(sel);
   const coords=vals.map((v,i)=>[i/(vals.length-1)*400,108-((v-min)/((max-min)||1))*96]);
   const path=coords.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
   $('mLine').setAttribute('d',path);$('mArea').setAttribute('d',path+' L400 120 L0 120 Z');
-  $('mNote').textContent=vals.length+' daily candles · deepest Solana pool · GeckoTerminal (CoinGecko)';
+  $('mNote').innerHTML=numify(vals.length+' daily candles · deepest Solana pool · GeckoTerminal (CoinGecko)');
   
- }catch(e){$('mNote').textContent='Chart unavailable right now ('+e.message+'). Live price above still applies.'}}
+ }catch(e){$('mNote').innerHTML=numify('Chart unavailable right now ('+e.message+'). Live price above still applies.')} }
 function closeModal(){$('modal').classList.remove('open')}
 function getProvider(){
  if(window.phantom?.solana?.isPhantom)return window.phantom.solana;
