@@ -78,7 +78,7 @@ select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600
 .switch input:checked+i{background:#8DC63F}.switch input:checked+i::after{transform:translateX(16px)}
 input[type=range]{width:100%;accent-color:#8DC63F}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7256;background:#FFFEF5;padding:11px 14px;border-bottom:1px solid #E7E3C8}
+th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7256;background:#FFFEF5;padding:11px 14px;border-bottom:1px solid #E7E3C8;white-space:nowrap;vertical-align:middle}
 td{padding:12px 14px;border-bottom:1px solid #F5F3E2;vertical-align:middle}
 td.r,th.r{text-align:right;white-space:nowrap}th:first-child,td:first-child{width:42%;min-width:170px}.hold b{white-space:nowrap;font-size:13px}.hold>div{min-width:0}.hold{display:flex;gap:10px;align-items:center}.hold img{width:32px;height:32px;border-radius:50%}
 footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6B7256;font-size:12px}
@@ -176,7 +176,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 
 <section class="card" style="padding:0;overflow:hidden">
 <div class="rowb holdhead"><div><h2 style="margin:0;font-size:17px">Your RWA Vault Holdings</h2><p class="sub" style="margin:3px 0 0" id="holdSub">Connect Phantom to load real balances from Solana RPC.</p></div><span class="livebadge">Onchain</span></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Tokenized Asset</th><th class="r">Your Balance</th><th class="r">Live Price</th><th class="r">Current Value</th><th class="r">24h</th></tr></thead>
+<div style="overflow-x:auto"><table><thead><tr><th>Tokenized Asset</th><th class="r">Balance</th><th class="r">Live Price</th><th class="r">Value</th><th class="r">24h</th></tr></thead>
 <tbody id="holdBody"></tbody></table></div>
 </section>
 </main>
