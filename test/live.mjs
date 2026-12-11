@@ -18,3 +18,12 @@ const bal=await rpc('getBalance',['11111111111111111111111111111111']);
 const ta=await rpc('getTokenAccountsByOwner',['11111111111111111111111111111111',{programId:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'},{encoding:'jsonParsed'}]);
 console.log('RPC getBalance lamports',bal.value,'token2022 accounts',ta.value.length);
 console.log('ALL LIVE OK');
+// Sell path quote GLDx -> USDC + mint decimals verified onchain
+const sq=await (await fetch('https://lite-api.jup.ag/swap/v1/quote?inputMint='+mints[1]+'&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=7340000&slippageBps=100')).json();
+console.log('JUP sell quote 0.0734 GLDx -> USDC raw',sq.outAmount,'impact',sq.priceImpactPct);
+if(!sq.outAmount)throw new Error('no sell quote');
+const ma=await rpc('getMultipleAccounts',[mints,{encoding:'jsonParsed'}]);
+const decs=ma.value.map(v=>v.data.parsed.info.decimals);
+console.log('mint decimals',decs.join(','));
+if(decs.join(',')!=='6,8,8,8,8,6')throw new Error('decimals mismatch');
+console.log('AUDIT LIVE OK');
