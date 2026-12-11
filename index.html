@@ -35,8 +35,8 @@ main{max-width:1240px;margin:auto;padding:22px 18px 8px;display:grid;gap:18px}
 .spark{margin-top:14px;border-top:1px solid #F1F5F9;padding-top:10px}
 .sweep{position:relative;overflow:hidden}.sweep::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2563EB,#38BDF8,#8DC63F)}
 .dust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.dust div{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:10px;display:flex;gap:8px;align-items:center}
-.dust img{width:26px;height:26px;border-radius:50%}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#475569}
+.dust>div{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#94A3B8}
+.dust img{width:34px;height:34px;border-radius:50%;flex:none}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#475569}
 .work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
 .filters button{font:inherit;font-size:12px;font-weight:600;padding:7px 13px;border-radius:11px;border:1px solid #E2E8F0;background:#fff;color:#475569;cursor:pointer}
@@ -218,7 +218,7 @@ const ASSETS=[
 {id:'nvdax',sym:'NVDAx',name:'NVIDIA xStock',cat:'equity',badge:'US Tech Stock',mint:'Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh',desc:'Fractional exposure to NVIDIA AI and semiconductor growth.'},
 {id:'aaplx',sym:'AAPLx',name:'Apple xStock',cat:'equity',badge:'US Tech Stock',mint:'XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp',desc:'Fractional Apple Inc. equity token settled 24/7 on Solana.'},
 {id:'usdy',sym:'USDY',name:'Ondo US Dollar Yield',cat:'treasury',badge:'Treasury Yield',mint:'A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6',cg:'ondo-us-dollar-yield',desc:'Yield-bearing US Dollar note backed by short-term US Treasuries.'}];
-const DUST=[{sym:'BONK',cg:'bonk',qty:1400000},{sym:'POPCAT',cg:'popcat',qty:55},{sym:'WIF',cg:'dogwifcoin',qty:9}];
+const DUST=[{sym:'BONK',cg:'bonk',qty:1400000,img:'https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587'},{sym:'POPCAT',cg:'popcat',qty:55,img:'https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227'},{sym:'WIF',cg:'dogwifcoin',qty:9,img:'https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428'}];
 const HOLDINGS=[{id:'paxg',qty:0.18},{id:'spyx',qty:0.75},{id:'usdy',qty:240}];
 let cur='USD',cat='all',sel='paxg',live={},cg={},idrRate=16000;
 const $=id=>document.getElementById(id);
@@ -262,7 +262,7 @@ function renderVault(){
 }
 function dustTotalUsd(){return DUST.reduce((s,d)=>s+(cg[d.cg]?d.qty*cg[d.cg].usd:0),0)}
 function renderDust(){
- $('dustList').innerHTML=DUST.map(d=>{const p=cg[d.cg]?.usd;return '<div><div><b>'+d.sym+'</b><span class="num">'+(p?money(d.qty*p):'—')+'</span></div></div>'}).join('');
+ $('dustList').innerHTML=DUST.map(d=>{const p=cg[d.cg]?.usd;return '<div><div class="dl"><img src="'+d.img+'" alt="'+d.sym+' logo"><b>'+d.sym+'</b></div><div class="dr"><b class="num">'+(p?money(d.qty*p):'—')+'</b><span class="num">'+d.qty.toLocaleString()+' '+d.sym+'</span></div></div>'}).join('');
  const t=dustTotalUsd();$('dustTotal').textContent=t?money(t):'—';
  const paxg=asset('paxg');$('dustQuote').textContent=t&&paxg.price?(t/paxg.price).toFixed(6)+' PAXG':'—';
 }
