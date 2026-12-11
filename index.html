@@ -4,13 +4,13 @@
 <meta name="description" content="Fractional real-world assets on Solana with live CoinGecko prices and onchain pool checks.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%2713%27 y=%274%27 width=%2719%27 height=%2713%27 rx=%273%27 fill=%27%238DC63F%27/%3E%3Cpath d=%27M7 15a6 6 0 0 1 6-5h25a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17a2 2 0 0 1 2-2Z%27 fill=%27%232563EB%27/%3E%3Cpath d=%27M28 19h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H28a7 7 0 0 1 0-15Z%27 fill=%27%2360A5FA%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%273.4%27 fill=%27%23EFF6FF%27/%3E%3Ccircle cx=%2733.5%27 cy=%2726.5%27 r=%271.6%27 fill=%27%238DC63F%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F8FAFC;color:#0F172A;-webkit-font-smoothing:antialiased}
 a{color:inherit}.mono{font-family:'JetBrains Mono',monospace}.num{font-variant-numeric:tabular-nums}
 header{position:sticky;top:0;z-index:30;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid #E2E8F0}
 .hwrap{max-width:1240px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}.brand b{font-size:17px;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:11px}.brand .wordmark{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(92deg,#1D4ED8 0%,#0EA5E9 48%,#8DC63F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .wordmark span{font-weight:700}
 .brand small{display:block;color:#64748B;font-size:10.5px}.brand small b{color:#5d8a1e;font-size:10.5px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2fce8;color:#4c7216;border:1px solid #d9f0b8}
 .dot{width:7px;height:7px;border-radius:50%;background:#8DC63F;box-shadow:0 0 0 3px #8DC63F33;animation:pulse 2s infinite}
@@ -91,12 +91,13 @@ footer{max-width:1240px;margin:auto;padding:18px;display:flex;justify-content:sp
 .modal.open{display:flex}.mbox{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px;box-shadow:0 30px 80px #0003}
 .toast{position:fixed;bottom:20px;right:20px;z-index:70;background:#0F172A;color:#fff;font-size:12.5px;font-weight:600;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.hero,.work{grid-template-columns:1fr}.ticket{position:static}}
+@media(max-width:640px){.hwrap{position:relative}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
 <header><div class="hwrap">
 <div class="brand">
 <svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="PocketRwa wallet logo"><defs><linearGradient id="walletBlue" x1="4" y1="8" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8"/><stop offset=".52" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient><linearGradient id="walletFlap" x1="27" y1="18" x2="45" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><!-- RWA cards peeking from the pocket --><rect x="13" y="4.5" width="19" height="13" rx="3" transform="rotate(-7 22.5 11)" fill="#8DC63F"/><rect x="17" y="6.5" width="19" height="13" rx="3" transform="rotate(5 26.5 13)" fill="#DBEAFE"/><path d="M21 11.2h8M21 14.4h5.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/><!-- blue wallet glyph body --><path d="M7 15.5A5.5 5.5 0 0 1 12.5 10H38a5 5 0 0 1 5 5v20a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V17.5A2.5 2.5 0 0 1 7 15.5Z" fill="url(#walletBlue)"/><path d="M5 18.2C13.5 21 21.5 22 29 21.2c5-.5 9.5-1.9 14-4V35a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7Z" fill="#1E40AF" opacity=".28"/><!-- pocket flap + clasp --><path d="M28.5 19.5H40a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H28.5a7 7 0 0 1 0-14Z" fill="url(#walletFlap)"/><circle cx="33.5" cy="26.5" r="3.4" fill="#EFF6FF"/><circle cx="33.5" cy="26.5" r="1.55" fill="#8DC63F"/><!-- RWA vault bars --><path d="M12.5 34.5v-5M17.5 34.5v-8M22.5 34.5v-6.2" stroke="#BFDBFE" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 36.8h14" stroke="#8DC63F" stroke-width="2.2" stroke-linecap="round"/></svg>
-<div><b>PocketRwa</b> <span class="pill"><span class="dot"></span>Solana Mainnet</span>
+<div><b class="wordmark">Pocket<span>Rwa</span></b> <span class="pill"><span class="dot"></span>Solana Mainnet</span>
 <small>Market and onchain data powered by <b>CoinGecko API</b></small></div></div>
 <div class="controls">
 <div class="seg"><button id="curUSD" class="on" onclick="setCurrency('USD')">USD ($)</button><button id="curIDR" onclick="setCurrency('IDR')">IDR (Rp)</button></div>
