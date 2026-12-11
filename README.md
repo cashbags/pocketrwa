@@ -13,8 +13,10 @@ Live app: https://cashbags.github.io/pocketrwa/
   and GeckoTerminal onchain multi-token
 - Buy Fractional: real Jupiter aggregator quote (out amount, minimum received,
   price impact, route), then you sign and send the swap yourself in Phantom
-- Smart Dust-to-Gold Sweeper: your real BONK/POPCAT/WIF balances swapped into
-  PAXG via Jupiter, one Phantom signature per token, confirmed onchain
+- Smart Dust-to-Gold Sweeper: every token held in your wallet is detected from
+  Solana RPC, priced by CoinGecko/GeckoTerminal, and only held tokens are
+  listed; eligible tokens (>= $0.10, safe Jupiter quote) swap into GLDx, one
+  Phantom signature per token, confirmed onchain
 - Price alerts checked locally against the live CoinGecko feed
 - API X-Ray judge drawer listing the exact live endpoints called
 
