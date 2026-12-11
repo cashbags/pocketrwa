@@ -38,9 +38,9 @@ main{width:100%;max-width:1240px;margin-inline:auto;padding:22px 18px 8px;displa
 .dust>div{background:#FFFDF5;border:1px solid #E7E3C8;border-radius:13px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}.dust .dl{display:flex;align-items:center;gap:9px}.dust .dr{text-align:right}.dust .dr b{font-size:13px}.dust .dr span{font-size:10.5px;color:#9AA184}
 .dust img{width:34px;height:34px;border-radius:50%;flex:none}.dust b{font-size:12px;display:block}.dust span{font-size:12px;color:#4B5540}
 .work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start;width:100%;margin-inline:auto;justify-items:center}.work>*{width:100%;min-width:0}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.filters button{font:inherit;font-size:12px;font-weight:700;padding:7px 13px;border-radius:11px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer}
-.filters button.on{background:var(--grad);color:#16280a;border-color:#558B10;box-shadow:0 0 0 2px #558B10 inset}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.filters button{font:inherit;font-size:12px;font-weight:700;padding:9px 6px;border-radius:11px;border:1px solid #E7E3C8;background:#fff;color:#1A2410;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px}
+.filters button.on{background:#fff;color:#1A2410;border-color:#1A2410;box-shadow:0 0 0 1px #1A2410 inset;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .asset{text-align:left;font:inherit;background:#fff;border:1px solid #E7E3C8;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 1px 2px #1a241008}
 .asset:hover{border-color:#B7DE8A}.asset.sel{border-color:#558B10;box-shadow:0 0 0 1px #558B10}
@@ -54,14 +54,14 @@ main{width:100%;max-width:1240px;margin-inline:auto;padding:22px 18px 8px;displa
 .asset .foot b{color:#4c7216}
 .ticket{position:sticky;top:76px;padding:0;overflow:hidden;width:100%;margin-inline:auto;justify-self:center}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#FFFEF5;border-bottom:1px solid #E7E3C8;padding:7px}
-.tabs button{font:inherit;font-size:12.5px;font-weight:800;padding:9px;border-radius:11px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
-.tabs button.on{background:var(--grad);color:#16280a;border-color:#558B10;box-shadow:0 0 0 2px #558B10 inset}
+.tabs button{font:inherit;font-size:12.5px;font-weight:700;padding:9px;border-radius:11px;border:1px solid #E7E3C8;background:#fff;color:#1A2410;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.tabs button.on{background:#fff;color:#1A2410;border-color:#1A2410;box-shadow:0 0 0 1px #1A2410 inset;font-weight:800}
 .tbody{padding:18px;display:grid;gap:14px}
 .selasset{display:flex;justify-content:space-between;align-items:center;background:#FFFDF5;border:1px solid #E7E3C8;border-radius:14px;padding:12px}
 .selasset .id{display:flex;gap:10px;align-items:center}.selasset img{width:38px;height:38px;border-radius:50%}
 label{font-size:12px;font-weight:700;color:#333D2A;display:block;margin-bottom:6px}
 select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600;padding:11px 12px;border:1px solid #E7E3C8;border-radius:12px;background:#fff;color:#1A2410}
-.presets{display:flex;gap:5px}.presets button{font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid #B7DE8A;background:var(--grad);color:#16280a;cursor:pointer}
+.presets{display:flex;gap:5px}.presets button{font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid #E7E3C8;background:#fff;color:#1A2410;cursor:pointer}.btn.whitebtn{background:#fff;border-color:#E7E3C8;color:#1A2410}
 .rowb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
 .amount{display:flex;align-items:center;gap:6px;border:1px solid #E7E3C8;border-radius:12px;padding:4px 12px}
 .amount input{border:0;padding:8px 0;font-size:20px;font-weight:800}
@@ -91,7 +91,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 .modal.open{display:flex}.mbox{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px;box-shadow:0 30px 80px #0003}
 .toast{position:fixed;bottom:20px;right:20px;z-index:70;background:var(--grad);color:#16280a;font-size:12.5px;font-weight:600;padding:12px 16px;border-radius:13px;display:none;box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.hero,.work{grid-template-columns:1fr}.ticket{position:static}}
-@media(max-width:640px){.hwrap{position:relative;justify-content:flex-start;padding-inline:14px}.controls{justify-content:center;width:100%;gap:6px}.controls .btn{padding:7px 9px;font-size:11px}.seg button{padding:5px 8px;font-size:11px}.brand{justify-content:flex-start;margin-inline:0}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
+@media(max-width:640px){.filters{grid-template-columns:1fr 1fr}.hwrap{position:relative;justify-content:flex-start;padding-inline:14px}.controls{justify-content:center;width:100%;gap:6px}.controls .btn{padding:7px 9px;font-size:11px}.seg button{padding:5px 8px;font-size:11px}.brand{justify-content:flex-start;margin-inline:0}.brand .pill{position:absolute;top:12px;right:14px}.brand small{max-width:210px}}
 @media(max-width:560px){.holdhead{padding:16px 16px 12px}th,td{padding:10px 8px}th:first-child,td:first-child{padding-left:16px;min-width:150px}th:last-child,td:last-child{padding-right:16px}.hold{gap:8px}.hold img{width:28px;height:28px}.break span{white-space:normal}.break>div{gap:8px}.livebadge{white-space:nowrap;font-size:9px;padding:2px 7px}.eyebrow{font-size:10px}.grid{grid-template-columns:1fr}.dust{grid-template-columns:1fr}main{padding:14px 12px}.card{padding:16px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
 <header><div class="hwrap">
@@ -142,7 +142,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div class="tabs"><button id="tabBuy" class="on" onclick="switchTab('buy')">Buy Fractional</button><button id="tabAuto" onclick="switchTab('auto')">Price Alerts</button></div>
 <div class="tbody" id="bodyBuy">
 <div class="selasset"><div class="id"><img id="tImg" alt=""><div><b id="tName">—</b> <span class="sym mono" id="tSym"></span><div class="sub" id="tSub" style="font-size:11px"></div></div></div>
-<button class="btn" onclick="openChart()">Chart</button></div>
+<button class="btn whitebtn" onclick="openChart()">Chart</button></div>
 <div><div class="rowb"><label for="funding">Pay with</label><span class="sub" id="fundBal" style="font-size:11px"></span></div>
 <select id="funding" onchange="recalc()"><option value="USDC">USDC Stablecoin</option><option value="SOL">Solana SOL</option></select></div>
 <div><div class="rowb"><label for="amount">Investment Amount (<span id="curCode">USD</span>)</label>
