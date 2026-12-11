@@ -14,8 +14,8 @@ Live CoinGecko prices on Solana mainnet, captured on device 11 Dec 2026.
 | RWA vault | Dust-to-Gold sweeper |
 | --- | --- |
 | ![PocketRwa vault with live CoinGecko prices](docs/screenshots/01-vault.jpg) | ![Smart Dust-to-Gold Sweeper into GLDx](docs/screenshots/02-dust-sweeper.jpg) |
-| Explore tokenized assets | RWA holdings |
-| ![Explore tokenized assets with live pool prices](docs/screenshots/03-explore-assets.jpg) | ![RWA vault holdings from Solana RPC](docs/screenshots/04-holdings.jpg) |
+| Buy fractional ticket | RWA holdings |
+| ![Buy fractional GLDx with live Jupiter quote](docs/screenshots/03-buy-ticket.jpg) | ![RWA vault holdings from Solana RPC](docs/screenshots/04-holdings.jpg) |
 
 ## Run it
 
