@@ -61,7 +61,7 @@ main{width:100%;max-width:1240px;margin-inline:auto;padding:22px 18px 8px;displa
 .selasset .id{display:flex;gap:10px;align-items:center}.selasset img{width:38px;height:38px;border-radius:50%}
 label{font-size:12px;font-weight:700;color:#333D2A;display:block;margin-bottom:6px}
 select,input[type=number]{width:100%;font:inherit;font-size:13px;font-weight:600;padding:11px 12px;border:1px solid #E7E3C8;border-radius:12px;background:#fff;color:#1A2410}
-.presets{display:flex;gap:5px}.presets button{font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid #E7E3C8;background:#fff;color:#1A2410;cursor:pointer}.btn.whitebtn{background:#fff;border-color:#E7E3C8;color:#1A2410}
+.presets{display:flex;gap:5px;justify-content:flex-end;margin:0 0 6px}.presets button{font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid #E7E3C8;background:#fff;color:#1A2410;cursor:pointer}.btn.whitebtn{background:#fff;border-color:#E7E3C8;color:#1A2410}
 .rowb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
 .amount{display:flex;align-items:center;gap:6px;border:1px solid #E7E3C8;border-radius:12px;padding:4px 12px}
 .amount input{border:0;padding:8px 0;font-size:20px;font-weight:800;min-width:0;flex:1}
@@ -145,8 +145,8 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <button class="btn whitebtn" onclick="openChart()">Chart</button></div>
 <div><div class="rowb"><label for="funding">Pay with</label><span class="sub" id="fundBal" style="font-size:11px"></span></div>
 <select id="funding" onchange="recalc()"><option value="USDC">USDC Stablecoin</option><option value="SOL">Solana SOL</option></select></div>
-<div><div class="rowb"><label for="amount">Investment Amount (<span id="curCode">USD</span>)</label>
-<div class="presets"><button onclick="preset(5)">$5</button><button onclick="preset(15)">$15</button><button onclick="preset(50)">$50</button></div></div>
+<div><label for="amount">Investment Amount (<span id="curCode">USD</span>)</label>
+<div class="presets"><button onclick="preset(5)">$5</button><button onclick="preset(15)">$15</button><button onclick="preset(50)">$50</button></div>
 <div class="amount"><span id="curSym">$</span><input type="number" id="amount" value="25" min="1" step="1" oninput="recalc()"><span class="sub num" id="altFiat" style="font-size:11px"></span></div></div>
 <div class="break">
 <div><span>Jupiter quote · you receive</span><b class="mono num" id="sharesOut">—</b></div>
