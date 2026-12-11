@@ -142,12 +142,13 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <aside class="card ticket">
 <div class="tabs"><button id="tabBuy" class="on" onclick="switchTab('buy')">Buy Fractional</button><button id="tabAuto" onclick="switchTab('auto')">Price Alerts</button></div>
 <div class="tbody" id="bodyBuy">
+<div class="tabs" style="border:0;padding:0;background:transparent"><button id="sideBuy" class="on" onclick="setSide('buy')">Buy</button><button id="sideSell" onclick="setSide('sell')">Sell</button></div>
 <div class="selasset"><div class="id"><img id="tImg" alt=""><div><b id="tName">—</b> <span class="sym mono" id="tSym"></span><div class="sub" id="tSub" style="font-size:11px"></div></div></div>
 <button class="btn whitebtn" onclick="openChart()">Chart</button></div>
 <div><label for="assetSel">Choose asset</label><select id="assetSel" onchange="selectAsset(this.value)"></select></div>
-<div><div class="rowb"><label for="funding">Pay with</label><span class="sub" id="fundBal" style="font-size:11px"></span></div>
+<div><div class="rowb"><label for="funding" id="fundLabel">Pay with</label><span class="sub" id="fundBal" style="font-size:11px"></span></div>
 <select id="funding" onchange="recalc()"><option value="USDC">USDC Stablecoin</option><option value="SOL">Solana SOL</option></select></div>
-<div><label for="amount">Investment Amount (<span id="curCode">USD</span>)</label>
+<div><label for="amount"><span id="amtLabel">Investment Amount</span> (<span id="curCode">USD</span>)</label>
 <div class="presets"><button onclick="preset(5)">$5</button><button onclick="preset(15)">$15</button><button onclick="preset(50)">$50</button></div>
 <div class="amount"><span id="curSym">$</span><input type="number" id="amount" value="25" min="1" step="1" oninput="recalc()"><span class="sub num" id="altFiat" style="font-size:11px"></span></div></div>
 <div class="break">
@@ -157,6 +158,7 @@ footer{width:100%;max-width:1240px;margin-inline:auto;padding:18px;display:flex;
 <div><span>Route</span><b id="route">—</b></div>
 <div><span>CoinGecko price</span><b class="mono num" id="refPrice">—</b></div>
 <div><span>Pool liquidity</span><b class="mono num" id="poolLiq">—</b></div>
+<div><span>Pool vs CoinGecko</span><b class="mono num" id="premium">—</b></div>
 </div>
 <div id="quoteWarn" role="alert" hidden style="background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;line-height:1.5;text-align:center"></div>
 <button class="cta" id="cta" onclick="reviewBuy()">Connect Phantom to Swap</button>
@@ -225,7 +227,7 @@ const SOL_MINT='So11111111111111111111111111111111111111112';
 const RPCS=['https://api.mainnet-beta.solana.com','https://solana-rpc.publicnode.com','https://solana.drpc.org'];
 const JUP='https://lite-api.jup.ag/swap/v1';
 let cur='USD',cat='all',sel='gldx',live={},cg={},idrRate=16000;
-let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false,quoteBlock='',dustTokens=[],dustLoading=false;
+let wallet=null,balances={},solUi=0,lastQuote=null,quoteCtx='',quoteTimer=null,pendingAction=null,busy=false,quoteBlock='',dustTokens=[],dustLoading=false,side='buy',quoteSeq=0;
 const $=id=>document.getElementById(id);
 const money=usd=>cur==='IDR'?'Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const compact=usd=>usd>=1e6?'$'+(usd/1e6).toFixed(2)+'M':usd>=1e3?'$'+(usd/1e3).toFixed(2)+'k':money(usd);
@@ -233,7 +235,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmtQty=q=>q===0?'0.00':q<0.001?q.toPrecision(3):q.toLocaleString('en-US',{maximumFractionDigits:6});
 const numify=s=>esc(s).replace(/(\$|Rp\s?)?\d(?:[\d.,]*\d)?(?:%|h\b)?/g,m=>'<span class="num">'+m+'</span>');
 let toastT;function toast(m){const t=$('toast');t.innerHTML=numify(m);t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3400)}
-async function jget(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function jget(url){for(let i=0;i<3;i++){const r=await fetch(url,{headers:{Accept:'application/json'}});
+ if(r.ok)return r.json();
+ if((r.status===429||r.status>=500)&&i<2){await new Promise(res=>setTimeout(res,1200*(i+1)));continue}
+ throw new Error('HTTP '+r.status)}}
 async function rpc(method,params){
  let lastErr;
  for(const url of RPCS){
@@ -255,7 +260,7 @@ async function loadBalances(){
    rpc('getTokenAccountsByOwner',[wallet,{programId:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'},{encoding:'jsonParsed'}])]);
   solUi=(lamports?.value||0)/1e9;balances={};
   for(const row of [...(spl?.value||[]),...(t22?.value||[])]){
-   const info=row.account?.data?.parsed?.info;if(!info)continue;
+   const info=row.account?.data?.parsed?.info;if(!info||info.state==='frozen')continue;
    const ta=info.tokenAmount;const prev=balances[info.mint];
    const ui=(prev?.ui||0)+(ta.uiAmount||0);
    const raw=(BigInt(prev?.raw||'0')+BigInt(ta.amount||'0')).toString();
@@ -278,7 +283,7 @@ async function loadLive(manual){
   const d=await jget('https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/'+mints);
   for(const row of d.data||[]){const a=row.attributes;live[a.address]={price:parseFloat(a.price_usd),img:a.image_url,reserve:parseFloat(a.total_reserve_in_usd||0),vol:parseFloat(a.volume_usd?.h24||0),pool:row.relationships?.top_pools?.data?.[0]?.id?.replace('solana_','')}}
  }catch(e){console.warn('GeckoTerminal multi failed',e.message)}
- for(const a of ASSETS){const L=live[a.mint]||{};a.img=L.img;a.reserve=L.reserve;a.pool=L.pool;
+ for(const a of ASSETS){const L=live[a.mint]||{};a.img=L.img;a.reserve=L.reserve;a.pool=L.pool;a.poolPrice=L.price;
   if(a.cg&&cg[a.cg]){a.price=cg[a.cg].usd;a.change=cg[a.cg].usd_24h_change;a.src='CoinGecko reference'}
   else{a.price=L.price;a.change=null;a.src='GeckoTerminal pool'}}
  $('liveStamp').textContent='Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
@@ -353,11 +358,22 @@ function setCurrency(c){cur=c;$('curUSD').classList.toggle('on',c==='USD');$('cu
  const amt=parseFloat($('amount').value)||0;$('amount').value=c==='IDR'?Math.round(amt*idrRate):Math.round(amt/idrRate*100)/100;renderAll()}
 function preset(usd){$('amount').value=cur==='IDR'?Math.round(usd*idrRate):usd;recalc()}
 function amountUsd(){const v=parseFloat($('amount').value)||0;return cur==='IDR'?v/idrRate:v}
-function inputSpec(){
- const fund=$('funding').value,usd=amountUsd(),solPrice=cg.solana?.usd;
- if(fund==='USDC')return{mint:USDC_MINT,sym:'USDC',raw:Math.round(usd*1e6),ui:usd,balUi:bal(USDC_MINT).ui};
- return{mint:SOL_MINT,sym:'SOL',raw:solPrice?Math.round(usd/solPrice*1e9):0,ui:solPrice?usd/solPrice:0,balUi:solUi};
+function fundSpec(usd){
+ const fund=$('funding').value,solPrice=cg.solana?.usd;
+ if(fund==='USDC')return{mint:USDC_MINT,sym:'USDC',dec:6,raw:Math.round(usd*1e6),ui:usd,balUi:bal(USDC_MINT).ui,price:1};
+ return{mint:SOL_MINT,sym:'SOL',dec:9,raw:solPrice?Math.round(usd/solPrice*1e9):0,ui:solPrice?usd/solPrice:0,balUi:solUi,price:solPrice||null};
 }
+function quoteSpec(){
+ const a=asset(sel),usd=amountUsd(),f=fundSpec(usd);
+ if(side==='buy')return{inMint:f.mint,inSym:f.sym,inRaw:f.raw,inUi:f.ui,inBalUi:f.balUi,outMint:a.mint,outSym:a.sym,outDec:a.dec,outPrice:a.price,usdIn:usd,gasSol:f.sym==='SOL'?0.005:0};
+ const b=bal(a.mint),balUsd=a.price?b.ui*a.price:0;
+ const frac=balUsd>0?Math.min(1,usd/balUsd):0;
+ const raw=frac>=1?BigInt(b.raw||'0'):BigInt(Math.floor(Number(BigInt(b.raw||'0'))*frac));
+ return{inMint:a.mint,inSym:a.sym,inRaw:Number(raw),inUi:a.price?usd/a.price:0,inBalUi:b.ui,outMint:f.mint,outSym:f.sym,outDec:f.dec,outPrice:f.price,usdIn:usd,gasSol:0};
+}
+function setSide(v){side=v;$('sideBuy').classList.toggle('on',v==='buy');$('sideSell').classList.toggle('on',v==='sell');
+ $('fundLabel').textContent=v==='buy'?'Pay with':'Receive in';$('amtLabel').textContent=v==='buy'?'Investment Amount':'Sell Amount (USD value)';
+ lastQuote=null;quoteCtx='';recalc()}
 function guardQuote(q,a,usdIn){
  const impact=Number(q.priceImpactPct||0)*100;
  const outUi=Number(q.outAmount)/10**a.dec;
@@ -366,45 +382,47 @@ function guardQuote(q,a,usdIn){
  const worst=Math.max(impact,loss??0);
  return{impact,loss,valueOut,blocked:worst>=5,warn:worst>=2};
 }
-function recalc(){const a=asset(sel),usd=amountUsd(),spec=inputSpec();
+function recalc(){const a=asset(sel),usd=amountUsd(),spec=quoteSpec();
  $('altFiat').textContent=cur==='USD'?'≈ Rp '+(usd*idrRate).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'≈ $'+usd.toFixed(2);
- $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.balUi)+' '+spec.sym:'Connect Phantom for balance';
+ $('fundBal').textContent=wallet?'Balance: '+fmtQty(spec.inBalUi)+' '+spec.inSym:'Connect Phantom for balance';
  $('refPrice').textContent=a.price?money(a.price)+' / '+a.sym:'—';
  $('poolLiq').textContent=a.reserve?compact(a.reserve):'—';
+ $('premium').textContent=(a.cg&&a.price&&a.poolPrice)?((a.poolPrice/a.price-1)*100>=0?'+':'')+((a.poolPrice/a.price-1)*100).toFixed(2)+'%':'pool-priced';
  updateCta();
  clearTimeout(quoteTimer);quoteTimer=setTimeout(fetchQuote,450);
 }
 function updateCta(){
- const spec=inputSpec(),cta=$('cta');
+ const spec=quoteSpec(),cta=$('cta');
  if(busy){cta.textContent='Working…';return}
  if(!wallet){cta.textContent='Connect Phantom to Swap';return}
- if(spec.raw<=0){cta.textContent='Enter an amount';return}
- if(spec.ui>spec.balUi){cta.textContent='Insufficient '+spec.sym+' balance';return}
+ if(spec.inRaw<=0){cta.textContent='Enter an amount';return}
+ if(spec.inUi+spec.gasSol>spec.inBalUi){cta.textContent='Insufficient '+spec.inSym+' balance'+(spec.gasSol?' (keep 0.005 SOL for gas)':'');return}
  if(!lastQuote){cta.textContent='Getting Jupiter quote…';cta.disabled=false;return}
  if(quoteBlock){cta.textContent='Swap Blocked · Price Impact Too High';cta.disabled=true;cta.style.opacity='.55';cta.style.cursor='not-allowed';return}
  cta.disabled=false;cta.style.opacity='';cta.style.cursor='pointer';
- cta.textContent='Swap '+money(amountUsd())+' into '+asset(sel).sym+' · Sign in Phantom';
+ cta.textContent=(side==='buy'?'Swap '+money(amountUsd())+' into '+asset(sel).sym:'Sell '+money(amountUsd())+' of '+asset(sel).sym)+' · Sign in Phantom';
 }
 async function fetchQuote(){
- const a=asset(sel),spec=inputSpec();
- const ctx=spec.mint+'>'+a.mint+':'+spec.raw;
- if(spec.raw<=0){lastQuote=null;return}
+ const a=asset(sel),spec=quoteSpec();
+ const ctx=spec.inMint+'>'+spec.outMint+':'+spec.inRaw;
+ if(spec.inRaw<=0){lastQuote=null;return}
  if(ctx===quoteCtx&&lastQuote)return;
+ const seq=++quoteSeq;
  $('sharesOut').textContent='Quoting…';
  try{
-  const q=await jget(JUP+'/quote?inputMint='+spec.mint+'&outputMint='+a.mint+'&amount='+spec.raw+'&slippageBps=100');
+  const q=await jget(JUP+'/quote?inputMint='+spec.inMint+'&outputMint='+spec.outMint+'&amount='+spec.inRaw+'&slippageBps=100');
+  if(seq!==quoteSeq)return;
   lastQuote=q;quoteCtx=ctx;
-  $('sharesOut').textContent=fmtQty(Number(q.outAmount)/10**a.dec)+' '+a.sym;
-  $('minOut').textContent=fmtQty(Number(q.otherAmountThreshold)/10**a.dec)+' '+a.sym;
-  const g=guardQuote(q,a,amountUsd());
+  $('sharesOut').textContent=fmtQty(Number(q.outAmount)/10**spec.outDec)+' '+spec.outSym;
+  $('minOut').textContent=fmtQty(Number(q.otherAmountThreshold)/10**spec.outDec)+' '+spec.outSym;
+  const g=guardQuote(q,{dec:spec.outDec,price:spec.outPrice},spec.usdIn);
   $('impact').textContent=g.impact.toFixed(3)+'%'+(g.loss!=null?' · value loss '+g.loss.toFixed(1)+'%':'');
   $('impact').style.color=g.blocked?'#DC2626':g.warn?'#B45309':'';
-  quoteBlock=g.blocked?'Swap blocked: price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?' and you would receive only '+money(g.valueOut)+' of value for '+money(amountUsd()):'')+'. This pool is too thin ('+(a.reserve?compact(a.reserve):'low')+' liquidity). Try a much smaller amount or another asset.':'';
+  quoteBlock=g.blocked?'Swap blocked: price impact '+g.impact.toFixed(1)+'%'+(g.loss!=null?' and you would receive only '+money(g.valueOut)+' of value for '+money(spec.usdIn):'')+'. This pool is too thin ('+(a.reserve?compact(a.reserve):'low')+' liquidity). Try a much smaller amount or another asset.':'';
   const qw=$('quoteWarn');qw.hidden=!(g.blocked||g.warn);
   qw.innerHTML=numify(g.blocked?quoteBlock:(g.warn?'Warning: high price impact ('+g.impact.toFixed(2)+'%). Check the received amount carefully before signing.':''));
   $('route').textContent=(q.routePlan||[]).map(r=>r.swapInfo?.label).filter(Boolean).join(' → ')||'Jupiter';
-  
- }catch(e){lastQuote=null;quoteCtx='';quoteBlock='';$('quoteWarn').hidden=true;
+ }catch(e){if(seq!==quoteSeq)return;lastQuote=null;quoteCtx='';quoteBlock='';$('quoteWarn').hidden=true;
   $('sharesOut').textContent='No route';$('minOut').textContent='—';$('impact').textContent='—';$('route').textContent='Jupiter: '+e.message;
  }
  updateCta();
@@ -417,7 +435,7 @@ function saveAlert(el){localStorage.setItem('pocketrwa-alerts',JSON.stringify([.
 function saveAlerts(){saveAlert({checked:true});toast('Alerts saved in this browser')}
 function checkAlerts(){
  const saved=JSON.parse(localStorage.getItem('pocketrwa-alerts')||'[true,true]');
- if(saved[1])for(const d of DUST){const ch=cg[d.cg]?.usd_24h_change;if(ch>15)toast(d.sym+' is up '+ch.toFixed(1)+'% in 24h. Consider sweeping profit into GLDx.')}
+ if(saved[1])for(const d of dustTokens){const ch=d.change;if(ch>15)toast(d.sym+' is up '+ch.toFixed(1)+'% in 24h. Consider sweeping profit into GLDx.')}
 }
 function openReview(title,sub,pay,get,minImpact,action){
  $('rTitle').textContent=title;$('rSub').innerHTML=numify(sub);$('rPay').textContent=pay;$('rGet').textContent=get;$('rPrice').textContent=minImpact;
@@ -427,17 +445,25 @@ function openReview(title,sub,pay,get,minImpact,action){
 }
 async function reviewBuy(){
  if(!wallet){await connectWallet();return}
- const a=asset(sel),spec=inputSpec();
- if(spec.ui>spec.balUi){toast('Insufficient '+spec.sym+': balance '+fmtQty(spec.balUi));return}
- await fetchQuote();
+ const a=asset(sel),spec=quoteSpec();
+ if(spec.inUi+spec.gasSol>spec.inBalUi){toast('Insufficient '+spec.inSym+': balance '+fmtQty(spec.inBalUi)+(spec.gasSol?' (keep 0.005 SOL for gas)':''));return}
+ quoteCtx='';await fetchQuote();
  if(!lastQuote){toast('No Jupiter route for this swap right now');return}
  if(quoteBlock){toast(quoteBlock);return}
  const q=lastQuote;
- openReview('Confirm Fractional Buy',a.name+' ('+a.mint.slice(0,6)+'…'+a.mint.slice(-4)+') on Solana mainnet',
-  fmtQty(spec.ui)+' '+spec.sym+' ('+money(amountUsd())+')',
-  fmtQty(Number(q.outAmount)/10**a.dec)+' '+a.sym,
-  'min '+fmtQty(Number(q.otherAmountThreshold)/10**a.dec)+' · impact '+(Number(q.priceImpactPct)*100).toFixed(3)+'%',
-  async()=>{const sig=await executeSwap(q);return sig});
+ openReview(side==='buy'?'Confirm Fractional Buy':'Confirm Fractional Sell',a.name+' ('+a.mint.slice(0,6)+'…'+a.mint.slice(-4)+') on Solana mainnet',
+  fmtQty(spec.inUi)+' '+spec.inSym+' ('+money(spec.usdIn)+')',
+  fmtQty(Number(q.outAmount)/10**spec.outDec)+' '+spec.outSym,
+  'min '+fmtQty(Number(q.otherAmountThreshold)/10**spec.outDec)+' · impact '+(Number(q.priceImpactPct)*100).toFixed(3)+'%',
+  async()=>{
+   $('rNote').innerHTML=numify('Re-quoting via Jupiter before signing…');
+   const s2=quoteSpec();
+   const q2=await jget(JUP+'/quote?inputMint='+s2.inMint+'&outputMint='+s2.outMint+'&amount='+s2.inRaw+'&slippageBps=100');
+   const g=guardQuote(q2,{dec:s2.outDec,price:s2.outPrice},s2.usdIn);
+   if(g.blocked)throw new Error('Stopped: fresh quote price impact '+g.impact.toFixed(1)+'%. Nothing was signed.');
+   $('rNote').innerHTML=numify('Sign in Phantom: '+fmtQty(s2.inUi)+' '+s2.inSym+' → '+fmtQty(Number(q2.outAmount)/10**s2.outDec)+' '+s2.outSym+'…');
+   return executeSwap(q2);
+  });
 }
 async function reviewSweep(){
  if(!wallet){await connectWallet();return}
@@ -485,14 +511,16 @@ async function executeSwap(quote){
  const sent=await provider.signAndSendTransaction(tx);
  const sig=sent.signature||sent;
  $('rNote').innerHTML=numify('Sent. Confirming onchain… '+sig.slice(0,8)+'…');
- for(let i=0;i<30;i++){
+ let confirmed=false;
+ for(let i=0;i<40;i++){
   await new Promise(res=>setTimeout(res,1500));
   try{const st=await rpc('getSignatureStatuses',[[sig],{searchTransactionHistory:true}]);
    const v=st?.value?.[0];
    if(v?.err)throw new Error('Transaction failed onchain');
-   if(v&&(v.confirmationStatus==='confirmed'||v.confirmationStatus==='finalized'))break;
+   if(v&&(v.confirmationStatus==='confirmed'||v.confirmationStatus==='finalized')){confirmed=true;break}
   }catch(e){if(e.message.includes('failed onchain'))throw e}
  }
+ if(!confirmed){const err=new Error('Transaction sent but not confirmed within 60s. Check Solscan before retrying — do not sign again blindly.');err.sig=sig;throw err}
  return sig;
 }
 async function confirmSign(){
@@ -507,7 +535,7 @@ async function confirmSign(){
   toast('Swap confirmed onchain');
   await loadBalances();lastQuote=null;quoteCtx='';fetchQuote();
  }catch(e){
-  $('rNote').innerHTML=numify('Not sent: '+(e.message||e));
+  $('rNote').innerHTML=numify((e.sig?'Sent, confirmation pending: ':'Not sent: ')+(e.message||e))+(e.sig?' <a href="https://solscan.io/tx/'+esc(e.sig)+'" target="_blank" rel="noopener" style="color:#558B10;font-weight:700">View on Solscan ↗</a>':'');
   btn.disabled=false;btn.textContent='Try Again in Phantom';
  }
  busy=false;updateCta();
@@ -530,6 +558,9 @@ function closeModal(){$('modal').classList.remove('open')}
 function getProvider(){
  if(window.phantom?.solana?.isPhantom)return window.phantom.solana;
  if(window.solana?.isPhantom)return window.solana;
+ if(window.solflare?.isSolflare)return window.solflare;
+ if(window.backpack?.isBackpack)return window.backpack;
+ if(window.solana?.connect)return window.solana;
  return null;
 }
 async function connectWallet(){
@@ -537,7 +568,7 @@ async function connectWallet(){
  if(wallet&&p){try{await p.disconnect()}catch(e){}wallet=null;balances={};solUi=0;
   $('walletBtn').textContent='Connect Wallet';$('holdSub').textContent='Connect Phantom to load real balances from Solana RPC.';
   renderAll();toast('Wallet disconnected');return}
- if(!p){toast('Phantom not detected. Install Phantom or open this page in the Phantom browser.');return}
+ if(!p){toast('No Solana wallet detected. Install Phantom, Solflare or Backpack, or open this page in your wallet browser.');return}
  try{const r=await p.connect();wallet=r.publicKey.toString();
   $('walletBtn').textContent=wallet.slice(0,4)+'…'+wallet.slice(-4)+' · Disconnect';
   toast('Phantom connected. Loading real balances…');
