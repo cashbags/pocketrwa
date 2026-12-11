@@ -4,3 +4,17 @@ console.log('CG PAXG',cg['pax-gold'].usd,'USDY',cg['ondo-us-dollar-yield'].usd,'
 const gt=await (await fetch('https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/'+mints.join(','))).json();
 for(const r of gt.data)console.log(r.attributes.symbol,r.attributes.price_usd,'reserve',Math.round(r.attributes.total_reserve_in_usd),'img',!!r.attributes.image_url);
 if(gt.data.length!==6)throw new Error('expected 6 mints');
+// Jupiter real quote + swap tx build (unsigned, dummy user)
+const q=await (await fetch('https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint='+mints[2]+'&amount=25000000&slippageBps=100')).json();
+console.log('JUP quote 25 USDC -> SPYx out',q.outAmount,'impact',q.priceImpactPct,'route',q.routePlan.map(r=>r.swapInfo.label).join('>'));
+if(!q.outAmount)throw new Error('no Jupiter quote');
+const s=await fetch('https://lite-api.jup.ag/swap/v1/swap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quoteResponse:q,userPublicKey:'11111111111111111111111111111111',wrapAndUnwrapSol:true,dynamicComputeUnitLimit:true,prioritizationFeeLamports:'auto'})});
+const sd=await s.json();console.log('JUP swap build',s.status,'txB64len',sd.swapTransaction?.length||0);
+if(!sd.swapTransaction)throw new Error('swap build failed');
+// Solana RPC holdings path
+const rpc=async(method,params)=>(await (await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})})).json()).result;
+console.log('RPC health',await rpc('getHealth',[]));
+const bal=await rpc('getBalance',['11111111111111111111111111111111']);
+const ta=await rpc('getTokenAccountsByOwner',['11111111111111111111111111111111',{programId:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'},{encoding:'jsonParsed'}]);
+console.log('RPC getBalance lamports',bal.value,'token2022 accounts',ta.value.length);
+console.log('ALL LIVE OK');
